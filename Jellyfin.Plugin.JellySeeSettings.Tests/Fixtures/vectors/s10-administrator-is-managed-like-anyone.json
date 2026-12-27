@@ -1,0 +1,132 @@
+{
+  "id": "s10-administrator-is-managed-like-anyone",
+  "kind": "server",
+  "title": "A Jellyfin administrator gets the same resolved answer shape as any user; an API key gets 400 no_user",
+  "covers": [
+    "administrator"
+  ],
+  "given": {
+    "document": {
+      "everyone": {
+        "settings": {
+          "home.hideSpoilers": {
+            "mode": "enforced",
+            "value": true
+          }
+        }
+      },
+      "profiles": [],
+      "people": {
+        "33333333333333333333333333333333": {
+          "profileId": null,
+          "overrides": {}
+        }
+      },
+      "newUserProfileId": null,
+      "services": {
+        "seerr": {
+          "urls": [
+            "https://requests.example.net"
+          ],
+          "urlMode": "enforced",
+          "autoSignIn": "quickConnect"
+        }
+      },
+      "released": false
+    },
+    "caller": {
+      "auth": "userToken",
+      "userId": "33333333333333333333333333333333",
+      "isAdministrator": true
+    },
+    "request": {
+      "method": "GET",
+      "path": "/JellySee/Settings/v1/Me",
+      "query": {
+        "platform": "ios",
+        "contract": "1"
+      }
+    },
+    "steps": [
+      {
+        "caller": {
+          "auth": "apiKey"
+        },
+        "request": {
+          "method": "GET",
+          "path": "/JellySee/Settings/v1/Me",
+          "query": {
+            "platform": "ios",
+            "contract": "1"
+          }
+        },
+        "expect": {
+          "status": 400,
+          "bodyFields": {
+            "error": "no_user"
+          }
+        }
+      },
+      {
+        "caller": {
+          "auth": "userToken",
+          "userId": "33333333333333333333333333333333",
+          "isAdministrator": true
+        },
+        "request": {
+          "method": "GET",
+          "path": "/JellySee/Settings/v1/Me",
+          "query": {
+            "platform": "watchos",
+            "contract": "1"
+          }
+        },
+        "expect": {
+          "status": 400,
+          "bodyFields": {
+            "error": "bad_platform"
+          }
+        }
+      }
+    ]
+  },
+  "expect": {
+    "status": 200,
+    "body": {
+      "contract": 1,
+      "minContract": 1,
+      "managed": true,
+      "plugin": {
+        "version": "1.0.0.0",
+        "instanceId": "b0c6e0c8a1f44a0e9d0f6a2c3e5d7f91"
+      },
+      "serverId": "5e7fa11e00000000000000000000beef",
+      "userId": "33333333333333333333333333333333",
+      "platform": "ios",
+      "hash": "$H1",
+      "settings": {
+        "home.hideSpoilers": {
+          "mode": "enforced",
+          "value": true
+        }
+      },
+      "services": {
+        "seerr": {
+          "urls": [
+            "https://requests.example.net"
+          ],
+          "urlMode": "enforced",
+          "autoSignIn": "quickConnect"
+        }
+      },
+      "features": [
+        "applied"
+      ]
+    },
+    "bodyMustNotContainKeys": [
+      "isAdministrator",
+      "people",
+      "profiles"
+    ]
+  }
+}

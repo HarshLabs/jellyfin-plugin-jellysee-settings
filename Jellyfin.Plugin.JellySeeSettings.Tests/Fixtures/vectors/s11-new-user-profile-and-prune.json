@@ -1,0 +1,160 @@
+{
+  "id": "s11-new-user-profile-and-prune",
+  "kind": "server",
+  "title": "A user with no entry gets the new-user profile at request time; deleting a user prunes only that record",
+  "covers": [
+    "layer:profile",
+    "removal"
+  ],
+  "given": {
+    "document": {
+      "everyone": {
+        "settings": {
+          "home.hideSpoilers": {
+            "mode": "default",
+            "value": true
+          }
+        }
+      },
+      "profiles": [
+        {
+          "id": "p-0001",
+          "name": "Kids",
+          "settings": {
+            "playback.quality.wifi": {
+              "mode": "enforced",
+              "value": 4000000
+            },
+            "home.layout": {
+              "mode": "enforced",
+              "value": {
+                "v": 1,
+                "preset": "locked",
+                "rows": [
+                  "continueWatching",
+                  "nextUp",
+                  "latest"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "people": {
+        "11111111111111111111111111111111": {
+          "profileId": null,
+          "overrides": {
+            "appearance.theme": {
+              "mode": "enforced",
+              "value": "dark"
+            }
+          }
+        }
+      },
+      "newUserProfileId": "p-0001",
+      "services": {},
+      "released": false
+    },
+    "caller": {
+      "auth": "userToken",
+      "userId": "44444444444444444444444444444444",
+      "isAdministrator": false
+    },
+    "request": {
+      "method": "GET",
+      "path": "/JellySee/Settings/v1/Me",
+      "query": {
+        "platform": "tvos",
+        "contract": "1"
+      }
+    },
+    "steps": [
+      {
+        "event": {
+          "type": "userDeleted",
+          "userId": "11111111111111111111111111111111"
+        },
+        "expectDocumentAfter": {
+          "everyone": {
+            "settings": {
+              "home.hideSpoilers": {
+                "mode": "default",
+                "value": true
+              }
+            }
+          },
+          "profiles": [
+            {
+              "id": "p-0001",
+              "name": "Kids",
+              "settings": {
+                "playback.quality.wifi": {
+                  "mode": "enforced",
+                  "value": 4000000
+                },
+                "home.layout": {
+                  "mode": "enforced",
+                  "value": {
+                    "v": 1,
+                    "preset": "locked",
+                    "rows": [
+                      "continueWatching",
+                      "nextUp",
+                      "latest"
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "people": {},
+          "newUserProfileId": "p-0001",
+          "services": {},
+          "released": false
+        }
+      }
+    ]
+  },
+  "expect": {
+    "status": 200,
+    "body": {
+      "contract": 1,
+      "minContract": 1,
+      "managed": true,
+      "plugin": {
+        "version": "1.0.0.0",
+        "instanceId": "b0c6e0c8a1f44a0e9d0f6a2c3e5d7f91"
+      },
+      "serverId": "5e7fa11e00000000000000000000beef",
+      "userId": "44444444444444444444444444444444",
+      "platform": "tvos",
+      "hash": "$H1",
+      "settings": {
+        "home.hideSpoilers": {
+          "mode": "default",
+          "value": true
+        },
+        "playback.quality.wifi": {
+          "mode": "enforced",
+          "value": 4000000
+        },
+        "home.layout": {
+          "mode": "enforced",
+          "value": {
+            "v": 1,
+            "preset": "locked",
+            "rows": [
+              "continueWatching",
+              "nextUp",
+              "latest"
+            ]
+          }
+        }
+      },
+      "services": {},
+      "features": [
+        "applied"
+      ]
+    }
+  }
+}

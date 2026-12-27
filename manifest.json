@@ -1,0 +1,12 @@
+[
+    {
+        "guid": "c51d53b2-6df9-4f9a-994b-72ce979b391f",
+        "name": "JellySee Settings",
+        "description": "Set up the JellySee app for everyone on your server. Choose a default or a lock for each setting, for everyone, a profile or one person, and turn Seerr on or off. Needs JellySee 4.4 or later on iPhone, iPad or Apple TV.",
+        "overview": "Choose or lock JellySee settings for each person.",
+        "owner": "HarshLabs",
+        "category": "General",
+        "imageUrl": "https://raw.githubusercontent.com/HarshLabs/jellyfin-plugin-jellysee-settings/main/assets/icon.png",
+        "versions": []
+    }
+]

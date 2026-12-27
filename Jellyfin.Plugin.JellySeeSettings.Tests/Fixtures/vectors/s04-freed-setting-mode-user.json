@@ -1,0 +1,81 @@
+{
+  "id": "s04-freed-setting-mode-user",
+  "kind": "server",
+  "title": "A narrower layer frees a setting with mode user; it is sent explicitly, never dropped",
+  "covers": [
+    "freed setting",
+    "narrowest wins"
+  ],
+  "given": {
+    "document": {
+      "everyone": {
+        "settings": {
+          "appearance.theme": {
+            "mode": "enforced",
+            "value": "dark"
+          },
+          "home.hideSpoilers": {
+            "mode": "enforced",
+            "value": true
+          }
+        }
+      },
+      "profiles": [],
+      "people": {
+        "11111111111111111111111111111111": {
+          "profileId": null,
+          "overrides": {
+            "appearance.theme": {
+              "mode": "user"
+            }
+          }
+        }
+      },
+      "newUserProfileId": null,
+      "services": {},
+      "released": false
+    },
+    "caller": {
+      "auth": "userToken",
+      "userId": "11111111111111111111111111111111",
+      "isAdministrator": false
+    },
+    "request": {
+      "method": "GET",
+      "path": "/JellySee/Settings/v1/Me",
+      "query": {
+        "platform": "ios",
+        "contract": "1"
+      }
+    }
+  },
+  "expect": {
+    "status": 200,
+    "body": {
+      "contract": 1,
+      "minContract": 1,
+      "managed": true,
+      "plugin": {
+        "version": "1.0.0.0",
+        "instanceId": "b0c6e0c8a1f44a0e9d0f6a2c3e5d7f91"
+      },
+      "serverId": "5e7fa11e00000000000000000000beef",
+      "userId": "11111111111111111111111111111111",
+      "platform": "ios",
+      "hash": "$H1",
+      "settings": {
+        "appearance.theme": {
+          "mode": "user"
+        },
+        "home.hideSpoilers": {
+          "mode": "enforced",
+          "value": true
+        }
+      },
+      "services": {},
+      "features": [
+        "applied"
+      ]
+    }
+  }
+}

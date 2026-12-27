@@ -1,0 +1,90 @@
+{
+  "id": "s07-managed-false-released",
+  "kind": "server",
+  "title": "Stop managing all devices: released true answers managed false for every user",
+  "covers": [
+    "managed:false",
+    "removal"
+  ],
+  "given": {
+    "document": {
+      "everyone": {
+        "unlisted": "locked",
+        "settings": {
+          "home.hideSpoilers": {
+            "mode": "enforced",
+            "value": true
+          }
+        }
+      },
+      "profiles": [
+        {
+          "id": "p-0001",
+          "name": "Kids",
+          "settings": {
+            "playback.quality.wifi": {
+              "mode": "enforced",
+              "value": 4000000
+            },
+            "home.layout": {
+              "mode": "enforced",
+              "value": {
+                "v": 1,
+                "preset": "locked",
+                "rows": [
+                  "continueWatching",
+                  "nextUp",
+                  "latest"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "people": {
+        "11111111111111111111111111111111": {
+          "profileId": "p-0001",
+          "overrides": {}
+        }
+      },
+      "newUserProfileId": null,
+      "services": {},
+      "released": true
+    },
+    "caller": {
+      "auth": "userToken",
+      "userId": "11111111111111111111111111111111",
+      "isAdministrator": false
+    },
+    "request": {
+      "method": "GET",
+      "path": "/JellySee/Settings/v1/Me",
+      "query": {
+        "platform": "tvos",
+        "contract": "1",
+        "known": "$H1"
+      }
+    }
+  },
+  "expect": {
+    "status": 200,
+    "body": {
+      "contract": 1,
+      "minContract": 1,
+      "managed": false,
+      "plugin": {
+        "version": "1.0.0.0",
+        "instanceId": "b0c6e0c8a1f44a0e9d0f6a2c3e5d7f91"
+      },
+      "serverId": "5e7fa11e00000000000000000000beef",
+      "userId": "11111111111111111111111111111111",
+      "platform": "tvos"
+    },
+    "bodyMustNotContainKeys": [
+      "settings",
+      "services",
+      "unlisted",
+      "unchanged"
+    ]
+  }
+}

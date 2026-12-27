@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Jellyfin.Plugin.JellySeeSettings.Tests/Jellyfin.Plugin.JellySeeSettings.Tests.csproj" />
+  <Project Path="Jellyfin.Plugin.JellySeeSettings/Jellyfin.Plugin.JellySeeSettings.csproj" />
+</Solution>

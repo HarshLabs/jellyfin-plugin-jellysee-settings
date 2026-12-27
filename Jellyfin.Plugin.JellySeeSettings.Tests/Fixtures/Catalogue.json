@@ -1,0 +1,258 @@
+{
+  "schema": 1,
+  "settings": [
+    {
+      "id": "accessibility.subtitleSize",
+      "category": "accessibility",
+      "label": "accessibility.subtitleSize",
+      "help": "",
+      "deviceScoped": false,
+      "type": "enum",
+      "ceiling": false,
+      "appDefault": {
+        "ios": "medium",
+        "tvos": "medium"
+      },
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "featured": true,
+      "class": "defaultOnly",
+      "cases": [
+        {
+          "value": "small",
+          "label": "small"
+        },
+        {
+          "value": "medium",
+          "label": "medium"
+        },
+        {
+          "value": "large",
+          "label": "large"
+        },
+        {
+          "value": "extraLarge",
+          "label": "extraLarge"
+        }
+      ]
+    },
+    {
+      "id": "appearance.theme",
+      "category": "appearance",
+      "label": "appearance.theme",
+      "help": "",
+      "deviceScoped": true,
+      "type": "enum",
+      "ceiling": false,
+      "appDefault": {
+        "ios": "system",
+        "tvos": "dark"
+      },
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "featured": true,
+      "class": "manageable",
+      "cases": [
+        {
+          "value": "system",
+          "label": "system"
+        },
+        {
+          "value": "light",
+          "label": "light"
+        },
+        {
+          "value": "dark",
+          "label": "dark"
+        }
+      ]
+    },
+    {
+      "id": "home.hideSpoilers",
+      "category": "home",
+      "label": "home.hideSpoilers",
+      "help": "",
+      "deviceScoped": false,
+      "type": "bool",
+      "ceiling": false,
+      "appDefault": {
+        "ios": false,
+        "tvos": false
+      },
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "featured": true,
+      "class": "manageable"
+    },
+    {
+      "id": "home.layout",
+      "category": "home",
+      "label": "home.layout",
+      "help": "",
+      "deviceScoped": false,
+      "type": "object",
+      "ceiling": false,
+      "appDefault": {
+        "ios": {
+          "v": 1,
+          "preset": "standard",
+          "rows": [
+            "continueWatching",
+            "nextUp",
+            "latest",
+            "recommended"
+          ]
+        },
+        "tvos": {
+          "v": 1,
+          "preset": "standard",
+          "rows": [
+            "continueWatching",
+            "nextUp",
+            "latest",
+            "recommended"
+          ]
+        }
+      },
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "featured": true,
+      "class": "manageable"
+    },
+    {
+      "id": "playback.onDevice",
+      "category": "playback",
+      "label": "playback.onDevice",
+      "help": "",
+      "deviceScoped": false,
+      "type": "bool",
+      "ceiling": false,
+      "appDefault": {
+        "ios": true,
+        "tvos": true
+      },
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "featured": true,
+      "class": "manageable"
+    },
+    {
+      "id": "playback.quality.cellular",
+      "category": "playback",
+      "label": "playback.quality.cellular",
+      "help": "",
+      "deviceScoped": true,
+      "type": "int",
+      "ceiling": true,
+      "appDefault": {
+        "ios": 0,
+        "tvos": 0
+      },
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "featured": true,
+      "class": "manageable"
+    },
+    {
+      "id": "playback.quality.downloads",
+      "category": "playback",
+      "label": "playback.quality.downloads",
+      "help": "",
+      "deviceScoped": true,
+      "type": "int",
+      "ceiling": true,
+      "appDefault": {
+        "ios": 0,
+        "tvos": 0
+      },
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "featured": true,
+      "class": "manageable"
+    },
+    {
+      "id": "playback.quality.wifi",
+      "category": "playback",
+      "label": "playback.quality.wifi",
+      "help": "",
+      "deviceScoped": false,
+      "type": "int",
+      "ceiling": true,
+      "appDefault": {
+        "ios": 0,
+        "tvos": 0
+      },
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "featured": true,
+      "class": "manageable"
+    },
+    {
+      "id": "subtitles.mode",
+      "category": "subtitles",
+      "label": "subtitles.mode",
+      "help": "",
+      "deviceScoped": false,
+      "type": "enum",
+      "ceiling": false,
+      "appDefault": {
+        "ios": "default",
+        "tvos": "default"
+      },
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "featured": true,
+      "class": "manageable",
+      "cases": [
+        {
+          "value": "default",
+          "label": "default"
+        },
+        {
+          "value": "always",
+          "label": "always"
+        },
+        {
+          "value": "onlyForced",
+          "label": "onlyForced"
+        },
+        {
+          "value": "none",
+          "label": "none"
+        },
+        {
+          "value": "smart",
+          "label": "smart"
+        }
+      ]
+    }
+  ],
+  "templates": []
+}

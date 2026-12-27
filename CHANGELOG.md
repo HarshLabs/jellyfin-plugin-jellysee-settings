@@ -1,0 +1,11 @@
+# Changes
+
+## 1.0.0
+
+First release, for Jellyfin 10.11.9 and later and Jellyfin 12. Needs JellySee 4.4 or later.
+
+- A default or a lock for each JellySee setting, for everyone, for a profile or for one person.
+- Seerr on or off, with its address and Quick Connect sign-in, at the same three levels.
+- Open apps get a change within seconds. The page shows which devices have it.
+- Undo, the last ten saves, export and import.
+- Uninstalling frees every device, also one that was off at the time.

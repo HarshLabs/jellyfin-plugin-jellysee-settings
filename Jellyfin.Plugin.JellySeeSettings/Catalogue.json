@@ -1,0 +1,4018 @@
+{
+  "schema": 1,
+  "settings": [
+    {
+      "id": "appearance.appIcon",
+      "category": "appearance",
+      "label": "App Icon",
+      "help": "iOS keeps the chosen icon; it can't be set silently.",
+      "type": "string",
+      "class": "notManageable",
+      "ceiling": false,
+      "deviceScoped": true,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados"
+      ],
+      "storage": {
+        "ios": {
+          "key": "alternateIconName",
+          "store": "system"
+        }
+      }
+    },
+    {
+      "id": "appearance.theme",
+      "category": "appearance",
+      "label": "Appearance",
+      "help": "Light, dark, or the same as the device.",
+      "type": "enum",
+      "class": "manageable",
+      "cases": [
+        {
+          "value": "system",
+          "label": "System"
+        },
+        {
+          "value": "light",
+          "label": "Light"
+        },
+        {
+          "value": "dark",
+          "label": "Dark"
+        }
+      ],
+      "ceiling": false,
+      "deviceScoped": true,
+      "featured": true,
+      "appliesOn": [
+        "ios",
+        "ipados"
+      ],
+      "appDefault": {
+        "ios": "system"
+      },
+      "storage": {
+        "ios": {
+          "key": "display.appearance",
+          "store": "device"
+        }
+      }
+    },
+    {
+      "id": "audiobooks.autoplayNextInSeries",
+      "category": "audiobooks",
+      "label": "Autoplay Next in Series",
+      "help": "Starts the next book of a series.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": true,
+        "tvos": true
+      },
+      "storage": {
+        "ios": {
+          "key": "audiobooks.autoplayNextInSeries",
+          "store": "profile"
+        },
+        "tvos": {
+          "key": "audiobooks.autoplayNextInSeries",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "audiobooks.defaultSpeed",
+      "category": "audiobooks",
+      "label": "Default Speed",
+      "help": "Percent of normal speed, for books without their own.",
+      "type": "int",
+      "class": "manageable",
+      "min": 50,
+      "max": 300,
+      "step": 5,
+      "unit": "percent",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": 100,
+        "tvos": 100
+      },
+      "storage": {
+        "ios": {
+          "key": "audiobooks.defaultSpeed",
+          "store": "profile",
+          "encoding": "percent"
+        },
+        "tvos": {
+          "key": "audiobooks.defaultSpeed",
+          "store": "jellyfin",
+          "encoding": "percent"
+        }
+      }
+    },
+    {
+      "id": "audiobooks.skipBack",
+      "category": "audiobooks",
+      "label": "Skip Back",
+      "help": "How far the back button jumps.",
+      "type": "enum",
+      "class": "manageable",
+      "cases": [
+        {
+          "value": 5,
+          "label": "5 seconds"
+        },
+        {
+          "value": 10,
+          "label": "10 seconds"
+        },
+        {
+          "value": 15,
+          "label": "15 seconds"
+        },
+        {
+          "value": 30,
+          "label": "30 seconds"
+        },
+        {
+          "value": 45,
+          "label": "45 seconds"
+        },
+        {
+          "value": 60,
+          "label": "60 seconds"
+        }
+      ],
+      "unit": "seconds",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": 15,
+        "tvos": 15
+      },
+      "storage": {
+        "ios": {
+          "key": "audiobooks.skipBack",
+          "store": "profile"
+        },
+        "tvos": {
+          "key": "audiobooks.skipBack",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "audiobooks.skipForward",
+      "category": "audiobooks",
+      "label": "Skip Forward",
+      "help": "How far the forward button jumps.",
+      "type": "enum",
+      "class": "manageable",
+      "cases": [
+        {
+          "value": 5,
+          "label": "5 seconds"
+        },
+        {
+          "value": 10,
+          "label": "10 seconds"
+        },
+        {
+          "value": 15,
+          "label": "15 seconds"
+        },
+        {
+          "value": 30,
+          "label": "30 seconds"
+        },
+        {
+          "value": 45,
+          "label": "45 seconds"
+        },
+        {
+          "value": 60,
+          "label": "60 seconds"
+        }
+      ],
+      "unit": "seconds",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": 30,
+        "tvos": 30
+      },
+      "storage": {
+        "ios": {
+          "key": "audiobooks.skipForward",
+          "store": "profile"
+        },
+        "tvos": {
+          "key": "audiobooks.skipForward",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "audiobooks.sleepFade",
+      "category": "audiobooks",
+      "label": "Fade Out Before Sleep",
+      "help": "Lowers the volume before the sleep timer ends.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": true,
+        "tvos": true
+      },
+      "storage": {
+        "ios": {
+          "key": "audiobooks.sleepFade",
+          "store": "profile"
+        },
+        "tvos": {
+          "key": "audiobooks.sleepFade",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "audiobooks.smartRewind",
+      "category": "audiobooks",
+      "label": "Smart Rewind",
+      "help": "Goes back a little after a long pause.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": true,
+        "tvos": true
+      },
+      "storage": {
+        "ios": {
+          "key": "audiobooks.smartRewind",
+          "store": "profile"
+        },
+        "tvos": {
+          "key": "audiobooks.smartRewind",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "books.reader",
+      "category": "books",
+      "label": "Book Reader Appearance",
+      "help": "A starting look for books. People can always change it, because text must stay readable for them.",
+      "type": "object",
+      "class": "defaultOnly",
+      "ceiling": false,
+      "deviceScoped": true,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados"
+      ],
+      "storage": {
+        "ios": {
+          "key": "books.reader.settings",
+          "store": "device",
+          "encoding": "readerSettings"
+        }
+      }
+    },
+    {
+      "id": "browse.episodeFocusPreview",
+      "category": "browsing",
+      "label": "Episode Preview on Focus",
+      "help": "Plays an episode's preview clip while its card is focused.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": false
+      },
+      "storage": {
+        "tvos": {
+          "key": "episodeFocusPreview",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "browse.genreArtworkFromSeerr",
+      "category": "browsing",
+      "label": "Genre Artwork from Seerr",
+      "help": "Uses Seerr's pictures on genre tiles.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": false
+      },
+      "storage": {
+        "tvos": {
+          "key": "genreArtworkFromSeerr",
+          "store": "seerr"
+        }
+      }
+    },
+    {
+      "id": "browse.genreArtworkRating",
+      "category": "browsing",
+      "label": "Genre Artwork",
+      "help": "The highest rating for pictures on genre tiles. It can lower a person's parental limit, never raise it.",
+      "type": "enum",
+      "class": "manageable",
+      "cases": [
+        {
+          "value": "profile",
+          "label": "Follow Parental Controls"
+        },
+        {
+          "value": "family",
+          "label": "Family"
+        },
+        {
+          "value": "mature",
+          "label": "Up to R / TV-MA"
+        },
+        {
+          "value": "all",
+          "label": "All"
+        },
+        {
+          "value": "off",
+          "label": "Off"
+        }
+      ],
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "storage": {
+        "tvos": {
+          "key": "jellyfinGenreArtworkRating",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "browse.hideSyncPlayButton",
+      "category": "browsing",
+      "label": "Hide SyncPlay Button",
+      "help": "Removes the SyncPlay button from the Watch tab.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": false
+      },
+      "storage": {
+        "tvos": {
+          "key": "jellyfinHideSyncPlayButton",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "browse.scrollToTappedEpisode",
+      "category": "browsing",
+      "label": "Scroll to Tapped Episode",
+      "help": "Opens a show at the episode that was selected.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": true
+      },
+      "storage": {
+        "tvos": {
+          "key": "jellyfinScrollToTappedEpisode",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "downloads.cellular",
+      "category": "downloads",
+      "label": "Download over Cellular",
+      "help": "Can only be turned off: turning it on uses the person's data plan.",
+      "type": "bool",
+      "class": "offOnly",
+      "ceiling": false,
+      "deviceScoped": true,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados"
+      ],
+      "appDefault": {
+        "ios": false
+      },
+      "storage": {
+        "ios": {
+          "key": "downloads.cellular",
+          "store": "device"
+        }
+      }
+    },
+    {
+      "id": "downloads.liveActivity",
+      "category": "downloads",
+      "label": "Show Live Activity",
+      "help": "Can only be turned off: the Lock Screen is the person's own.",
+      "type": "bool",
+      "class": "offOnly",
+      "ceiling": false,
+      "deviceScoped": true,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados"
+      ],
+      "appDefault": {
+        "ios": true
+      },
+      "storage": {
+        "ios": {
+          "key": "downloads.liveActivity",
+          "store": "device"
+        }
+      }
+    },
+    {
+      "id": "downloads.musicQuality",
+      "category": "downloads",
+      "label": "Music Download Quality",
+      "help": "Original files, or smaller AAC files.",
+      "type": "enum",
+      "class": "manageable",
+      "cases": [
+        {
+          "value": "musicOriginal",
+          "label": "Original"
+        },
+        {
+          "value": "musicAAC256",
+          "label": "AAC 256 kbps"
+        }
+      ],
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados"
+      ],
+      "appDefault": {
+        "ios": "musicOriginal"
+      },
+      "storage": {
+        "ios": {
+          "key": "downloads.musicQuality",
+          "store": "profile"
+        }
+      }
+    },
+    {
+      "id": "downloads.quality",
+      "category": "downloads",
+      "label": "Download Limit",
+      "help": "The highest bitrate for downloaded videos. People can still choose lower.",
+      "type": "int",
+      "class": "manageable",
+      "cases": [
+        {
+          "value": 0,
+          "label": "No limit"
+        },
+        {
+          "value": 20000000,
+          "label": "High (20 Mbps)"
+        },
+        {
+          "value": 8000000,
+          "label": "Medium (8 Mbps)"
+        },
+        {
+          "value": 3000000,
+          "label": "Data Saver (3 Mbps)"
+        }
+      ],
+      "min": 0,
+      "max": 500000000,
+      "unit": "bps",
+      "ceiling": true,
+      "deviceScoped": true,
+      "featured": true,
+      "appliesOn": [
+        "ios",
+        "ipados"
+      ],
+      "appDefault": {
+        "ios": 0
+      },
+      "storage": {
+        "ios": {
+          "key": "downloads.quality",
+          "store": "device",
+          "encoding": "downloadQuality"
+        }
+      }
+    },
+    {
+      "id": "downloads.smart",
+      "category": "downloads",
+      "label": "Smart Downloads",
+      "help": "Can only be turned off: turning it on fills the person's storage.",
+      "type": "bool",
+      "class": "offOnly",
+      "ceiling": false,
+      "deviceScoped": true,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados"
+      ],
+      "appDefault": {
+        "ios": false
+      },
+      "storage": {
+        "ios": {
+          "key": "downloads.smart",
+          "store": "device"
+        }
+      }
+    },
+    {
+      "id": "downloads.smartAhead",
+      "category": "downloads",
+      "label": "Episodes to Keep",
+      "help": "How many next episodes Smart Downloads keeps ready.",
+      "type": "int",
+      "class": "manageable",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "ceiling": false,
+      "deviceScoped": true,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados"
+      ],
+      "appDefault": {
+        "ios": 2
+      },
+      "storage": {
+        "ios": {
+          "key": "downloads.smartAhead",
+          "store": "device"
+        }
+      }
+    },
+    {
+      "id": "general.appLanguage",
+      "category": "general",
+      "label": "App Language",
+      "help": "Set by the person in the device's settings.",
+      "type": "string",
+      "class": "notManageable",
+      "ceiling": false,
+      "deviceScoped": true,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "storage": {
+        "ios": {
+          "key": "AppleLanguages",
+          "store": "system"
+        },
+        "tvos": {
+          "key": "appLanguageOverride",
+          "store": "standard"
+        }
+      }
+    },
+    {
+      "id": "general.tabLayout",
+      "category": "general",
+      "label": "Sidebar Tabs",
+      "help": "The person's own tab order.",
+      "type": "object",
+      "class": "notManageable",
+      "ceiling": false,
+      "deviceScoped": true,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "storage": {
+        "tvos": {
+          "key": "navTabConfig",
+          "store": "standard",
+          "extraKeys": [
+            "navTabConfigSchemaVersion"
+          ]
+        }
+      }
+    },
+    {
+      "id": "home.continueListening",
+      "category": "home",
+      "label": "Continue Listening",
+      "help": "Shows started audiobooks on Home.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados"
+      ],
+      "appDefault": {
+        "ios": true
+      },
+      "storage": {
+        "ios": {
+          "key": "home.continueListening",
+          "store": "profile"
+        }
+      }
+    },
+    {
+      "id": "home.discoveryFeed",
+      "category": "home",
+      "label": "Endless Discovery",
+      "help": "Personal rows from the library after the last shelf.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": true,
+        "tvos": true
+      },
+      "storage": {
+        "ios": {
+          "key": "home.discoveryFeed",
+          "store": "profile"
+        },
+        "tvos": {
+          "key": "jellyfinDiscoveryFeedEnabled",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "home.heroCarousel",
+      "category": "home",
+      "label": "Hero Carousel",
+      "help": "The large featured titles at the top of Home.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": true,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": true,
+        "tvos": true
+      },
+      "storage": {
+        "ios": {
+          "key": "home.heroCarousel",
+          "store": "profile"
+        },
+        "tvos": {
+          "key": "jellyfinHeroCarouselEnabled",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "home.heroDescriptions",
+      "category": "home",
+      "label": "Show Descriptions",
+      "help": "Shows the description in the hero carousel.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": true,
+        "tvos": true
+      },
+      "storage": {
+        "ios": {
+          "key": "home.heroDescriptions",
+          "store": "profile"
+        },
+        "tvos": {
+          "key": "hideHeroCarouselMetadata",
+          "store": "jellyfin",
+          "encoding": "inverted"
+        }
+      }
+    },
+    {
+      "id": "home.heroHidesDetails",
+      "category": "home",
+      "label": "Hide Details During Trailers",
+      "help": "Fades out the title and details while a trailer plays.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": true,
+        "tvos": true
+      },
+      "storage": {
+        "ios": {
+          "key": "home.heroHidesDetails",
+          "store": "profile"
+        },
+        "tvos": {
+          "key": "autoHideHeroMetadataDuringTrailer",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "home.heroItemCount",
+      "category": "home",
+      "label": "Hero Carousel Items",
+      "help": "How many titles the hero carousel shows.",
+      "type": "int",
+      "class": "manageable",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": 5
+      },
+      "storage": {
+        "tvos": {
+          "key": "heroCarouselItemCount",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "home.heroTrailers",
+      "category": "home",
+      "label": "Trailer Previews",
+      "help": "Plays trailers in the hero carousel.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": true,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": true,
+        "tvos": false
+      },
+      "storage": {
+        "ios": {
+          "key": "home.heroTrailers",
+          "store": "profile"
+        },
+        "tvos": {
+          "key": "autoPlayTrailerInHeroCarousel",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "home.hideSpoilers",
+      "category": "home",
+      "label": "Hide Spoilers",
+      "help": "Blurs pictures and hides descriptions of episodes not yet watched.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": true,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": false,
+        "tvos": false
+      },
+      "storage": {
+        "ios": {
+          "key": "home.hideSpoilers",
+          "store": "profile"
+        },
+        "tvos": {
+          "key": "hideSpoilers",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "home.layout",
+      "category": "home",
+      "label": "Home Layout",
+      "help": "Which rows Home shows, in order: {\"v\":1,\"rows\":[...]}. A row that is not listed is hidden.",
+      "type": "object",
+      "class": "manageable",
+      "cases": [
+        {
+          "value": "continueWatching",
+          "label": "Continue Watching"
+        },
+        {
+          "value": "continueListening",
+          "label": "Continue Listening"
+        },
+        {
+          "value": "nextUp",
+          "label": "Next Up"
+        },
+        {
+          "value": "watchlist",
+          "label": "Watchlist (iPhone and iPad)"
+        },
+        {
+          "value": "favorites",
+          "label": "Favorites (iPhone and iPad)"
+        },
+        {
+          "value": "upcoming",
+          "label": "Upcoming"
+        },
+        {
+          "value": "myMedia",
+          "label": "My Media"
+        },
+        {
+          "value": "movieGenres",
+          "label": "Movie Genres"
+        },
+        {
+          "value": "tvGenres",
+          "label": "TV Genres"
+        },
+        {
+          "value": "watchAgain",
+          "label": "Watch Again"
+        },
+        {
+          "value": "tvNetworks",
+          "label": "TV Networks"
+        },
+        {
+          "value": "movieStudios",
+          "label": "Movie Studios"
+        },
+        {
+          "value": "latest",
+          "label": "Recently Added (every library)"
+        },
+        {
+          "value": "collections",
+          "label": "Collections"
+        }
+      ],
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": true,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "storage": {
+        "ios": {
+          "key": "home.sections",
+          "store": "profile",
+          "encoding": "homeLayout"
+        },
+        "tvos": {
+          "key": "homeSectionConfig_",
+          "store": "perProfileKey",
+          "encoding": "homeLayout",
+          "extraKeys": [
+            "homeSectionConfig_*_hiddenIds"
+          ]
+        }
+      }
+    },
+    {
+      "id": "home.mergedUpNext",
+      "category": "home",
+      "label": "Merge Continue Watching & Next Up",
+      "help": "Combines both into one row.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": false
+      },
+      "storage": {
+        "tvos": {
+          "key": "jellyfinMergedUpNext",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "home.recentlyAddedTVStyle",
+      "category": "home",
+      "label": "Recently Added TV Artwork",
+      "help": "Shows the season the new episodes belong to, or the series.",
+      "type": "enum",
+      "class": "manageable",
+      "cases": [
+        {
+          "value": "season",
+          "label": "Season"
+        },
+        {
+          "value": "series",
+          "label": "Series"
+        }
+      ],
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": "season",
+        "tvos": "season"
+      },
+      "storage": {
+        "ios": {
+          "key": "home.recentlyAddedTVStyle",
+          "store": "profile"
+        },
+        "tvos": {
+          "key": "jellyfinRecentlyAddedTVStyle",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "home.themeMusic",
+      "category": "home",
+      "label": "Theme Music",
+      "help": "Softly plays a title's theme song while browsing.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": true,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": true,
+        "tvos": true
+      },
+      "storage": {
+        "ios": {
+          "key": "home.themeMusic",
+          "store": "profile"
+        },
+        "tvos": {
+          "key": "jellyfinThemeSongsEnabled",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "home.trailerSound",
+      "category": "home",
+      "label": "Trailer Sound",
+      "help": "Plays trailer previews with sound.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados"
+      ],
+      "appDefault": {
+        "ios": true
+      },
+      "storage": {
+        "ios": {
+          "key": "home.trailerSound",
+          "store": "profile"
+        }
+      }
+    },
+    {
+      "id": "integrations.siriAnime",
+      "category": "siri",
+      "label": "Anime in Siri",
+      "help": "The person's own Siri choice.",
+      "type": "string",
+      "class": "notManageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados"
+      ],
+      "storage": {
+        "ios": {
+          "key": "siri.anime",
+          "store": "appGroup"
+        }
+      }
+    },
+    {
+      "id": "integrations.spotlight",
+      "category": "privacy",
+      "label": "Show in Spotlight",
+      "help": "Can only be turned off: Spotlight belongs to the device.",
+      "type": "bool",
+      "class": "offOnly",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados"
+      ],
+      "appDefault": {
+        "ios": true
+      },
+      "storage": {
+        "ios": {
+          "key": "integrations.spotlight",
+          "store": "profile"
+        }
+      }
+    },
+    {
+      "id": "integrations.unrestrictedSiri",
+      "category": "siri",
+      "label": "Unrestricted Siri Mode",
+      "help": "A choice only the person can make.",
+      "type": "bool",
+      "class": "notManageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados"
+      ],
+      "storage": {
+        "ios": {
+          "key": "siri.unrestricted",
+          "store": "appGroup"
+        }
+      }
+    },
+    {
+      "id": "libraries.viewState",
+      "category": "browsing",
+      "label": "Library Sorting and Filters",
+      "help": "Remembers the last view.",
+      "type": "object",
+      "class": "notManageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "storage": {
+        "tvos": {
+          "key": "jellyfinSortOrder_",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "library.notifications.epoch",
+      "category": "notifications",
+      "label": "Library Update Marker",
+      "help": "Bookkeeping.",
+      "type": "string",
+      "class": "notManageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados"
+      ],
+      "storage": {
+        "ios": {
+          "key": "library.notifications.epoch",
+          "store": "profile"
+        }
+      }
+    },
+    {
+      "id": "music.autoplay",
+      "category": "music",
+      "label": "Autoplay",
+      "help": "Keeps playing similar music when the queue ends.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados"
+      ],
+      "appDefault": {
+        "ios": true
+      },
+      "storage": {
+        "ios": {
+          "key": "music.autoplay",
+          "store": "profile"
+        }
+      }
+    },
+    {
+      "id": "music.crossfade",
+      "category": "music",
+      "label": "Crossfade",
+      "help": "Seconds two songs overlap. 0 turns it off.",
+      "type": "int",
+      "class": "manageable",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "unit": "seconds",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": 0,
+        "tvos": 0
+      },
+      "storage": {
+        "ios": {
+          "key": "music.crossfade",
+          "store": "profile",
+          "encoding": "seconds"
+        },
+        "tvos": {
+          "key": "musicCrossfadeEnabled",
+          "store": "jellyfin",
+          "encoding": "switchAndSeconds",
+          "extraKeys": [
+            "musicCrossfadeDuration"
+          ]
+        }
+      }
+    },
+    {
+      "id": "music.haptics",
+      "category": "music",
+      "label": "Music Haptics",
+      "help": "The device decides.",
+      "type": "bool",
+      "class": "notManageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados"
+      ],
+      "storage": {
+        "ios": {
+          "key": "music.haptics",
+          "store": "system"
+        }
+      }
+    },
+    {
+      "id": "music.onlineLyrics",
+      "category": "music",
+      "label": "Find Lyrics Online",
+      "help": "Looks up missing lyrics on the internet.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados"
+      ],
+      "appDefault": {
+        "ios": true
+      },
+      "storage": {
+        "ios": {
+          "key": "music.onlineLyrics",
+          "store": "profile"
+        }
+      }
+    },
+    {
+      "id": "music.soundCheck",
+      "category": "music",
+      "label": "Sound Check",
+      "help": "Plays songs at a similar volume.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados"
+      ],
+      "appDefault": {
+        "ios": false
+      },
+      "storage": {
+        "ios": {
+          "key": "music.soundCheck",
+          "store": "profile"
+        }
+      }
+    },
+    {
+      "id": "notifications.libraryUpdates",
+      "category": "notifications",
+      "label": "Library Updates",
+      "help": "Can only be turned off: only the person can allow notifications.",
+      "type": "bool",
+      "class": "offOnly",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": true,
+        "tvos": true
+      },
+      "storage": {
+        "ios": {
+          "key": "jellyfinLibraryUpdateNotifications",
+          "store": "profile"
+        },
+        "tvos": {
+          "key": "jellyfinLibraryUpdateNotifications",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "notifications.sound",
+      "category": "notifications",
+      "label": "Notification Sound",
+      "help": "Plays a sound when a message from the server arrives.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": true
+      },
+      "storage": {
+        "tvos": {
+          "key": "jellyfinNotificationSoundEnabled",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "photos.autoplayVideos",
+      "category": "photos",
+      "label": "Autoplay Videos",
+      "help": "Plays videos in the photo viewer by themselves.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": true
+      },
+      "storage": {
+        "tvos": {
+          "key": "photoAutoplayVideos",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "photos.slideshowInterval",
+      "category": "photos",
+      "label": "Slideshow Duration",
+      "help": "Seconds each photo stays.",
+      "type": "int",
+      "class": "manageable",
+      "min": 2,
+      "max": 60,
+      "step": 1,
+      "unit": "seconds",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": 6
+      },
+      "storage": {
+        "tvos": {
+          "key": "photoSlideshowInterval",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "photos.slideshowShuffle",
+      "category": "photos",
+      "label": "Shuffle Slideshow",
+      "help": "Plays photos in random order.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": false
+      },
+      "storage": {
+        "tvos": {
+          "key": "photoSlideshowShuffle",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "photos.slideshowTransition",
+      "category": "photos",
+      "label": "Slideshow Transition",
+      "help": "How one photo changes to the next.",
+      "type": "enum",
+      "class": "manageable",
+      "cases": [
+        {
+          "value": "dissolve",
+          "label": "Dissolve"
+        },
+        {
+          "value": "slide",
+          "label": "Slide"
+        },
+        {
+          "value": "kenBurns",
+          "label": "Ken Burns"
+        }
+      ],
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": "kenBurns"
+      },
+      "storage": {
+        "tvos": {
+          "key": "photoSlideshowTransition",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "photos.viewState",
+      "category": "photos",
+      "label": "Photo Grid",
+      "help": "Remembers the last view.",
+      "type": "object",
+      "class": "notManageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "storage": {
+        "ios": {
+          "key": "photos.grid.sort",
+          "store": "device",
+          "extraKeys": [
+            "photos.grid.ascending",
+            "photos.grid.aspect",
+            "photos.grid.level"
+          ]
+        },
+        "tvos": {
+          "key": "jellyfinPhotoSortBy_",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "photos.viewerShowsInfo",
+      "category": "photos",
+      "label": "Photo Info",
+      "help": "Remembers the last view.",
+      "type": "bool",
+      "class": "notManageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "storage": {
+        "tvos": {
+          "key": "photoViewerShowsInfo",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "playback.audioLanguage",
+      "category": "audio",
+      "label": "Audio Language",
+      "help": "The audio track JellySee picks first.",
+      "type": "enum",
+      "class": "manageable",
+      "cases": [
+        {
+          "value": "original",
+          "label": "Original Language"
+        },
+        {
+          "value": "ar",
+          "label": "Arabic"
+        },
+        {
+          "value": "bn",
+          "label": "Bengali"
+        },
+        {
+          "value": "zh",
+          "label": "Chinese"
+        },
+        {
+          "value": "cs",
+          "label": "Czech"
+        },
+        {
+          "value": "da",
+          "label": "Danish"
+        },
+        {
+          "value": "nl",
+          "label": "Dutch"
+        },
+        {
+          "value": "en",
+          "label": "English"
+        },
+        {
+          "value": "fi",
+          "label": "Finnish"
+        },
+        {
+          "value": "fr",
+          "label": "French"
+        },
+        {
+          "value": "de",
+          "label": "German"
+        },
+        {
+          "value": "el",
+          "label": "Greek"
+        },
+        {
+          "value": "he",
+          "label": "Hebrew"
+        },
+        {
+          "value": "hi",
+          "label": "Hindi"
+        },
+        {
+          "value": "hu",
+          "label": "Hungarian"
+        },
+        {
+          "value": "is",
+          "label": "Icelandic"
+        },
+        {
+          "value": "id",
+          "label": "Indonesian"
+        },
+        {
+          "value": "it",
+          "label": "Italian"
+        },
+        {
+          "value": "ja",
+          "label": "Japanese"
+        },
+        {
+          "value": "ko",
+          "label": "Korean"
+        },
+        {
+          "value": "ms",
+          "label": "Malay"
+        },
+        {
+          "value": "no",
+          "label": "Norwegian"
+        },
+        {
+          "value": "pl",
+          "label": "Polish"
+        },
+        {
+          "value": "pt",
+          "label": "Portuguese"
+        },
+        {
+          "value": "ru",
+          "label": "Russian"
+        },
+        {
+          "value": "es",
+          "label": "Spanish"
+        },
+        {
+          "value": "sv",
+          "label": "Swedish"
+        },
+        {
+          "value": "ta",
+          "label": "Tamil"
+        },
+        {
+          "value": "te",
+          "label": "Telugu"
+        },
+        {
+          "value": "th",
+          "label": "Thai"
+        },
+        {
+          "value": "tr",
+          "label": "Turkish"
+        },
+        {
+          "value": "vi",
+          "label": "Vietnamese"
+        }
+      ],
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": true,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "storage": {
+        "ios": {
+          "key": "AudioLanguagePreference",
+          "store": "server",
+          "encoding": "audioLanguage",
+          "extraKeys": [
+            "playback.audioOriginal"
+          ]
+        },
+        "tvos": {
+          "key": "jellyfinPreferredAudioLanguage",
+          "store": "jellyfin",
+          "encoding": "audioLanguage"
+        }
+      }
+    },
+    {
+      "id": "playback.autoPlayNext",
+      "category": "playback",
+      "label": "Auto-Play Next Episode",
+      "help": "Starts the next episode when one ends.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": true,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": true,
+        "tvos": false
+      },
+      "storage": {
+        "ios": {
+          "key": "playback.autoPlayNext",
+          "store": "profile"
+        },
+        "tvos": {
+          "key": "jellyfinAutoPlayNext",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "playback.autoSelectSubtitle",
+      "category": "subtitles",
+      "label": "Auto Select Subtitle",
+      "help": "Turns on subtitles in the preferred language.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": true
+      },
+      "storage": {
+        "tvos": {
+          "key": "jellyfinAutoSelectSubtitle",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "playback.burnInSubtitles",
+      "category": "transcoding",
+      "label": "Burn In Subtitles",
+      "help": "When the server draws subtitles into the picture.",
+      "type": "enum",
+      "class": "manageable",
+      "cases": [
+        {
+          "value": "off",
+          "label": "Off"
+        },
+        {
+          "value": "always",
+          "label": "Always"
+        },
+        {
+          "value": "whenTranscoded",
+          "label": "When Transcoding"
+        },
+        {
+          "value": "whenTranscodedOrHevcRemux",
+          "label": "Transcoding + HEVC"
+        }
+      ],
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": "whenTranscoded"
+      },
+      "storage": {
+        "tvos": {
+          "key": "transcodeBurnInSubtitleMode",
+          "store": "jellyfin",
+          "extraKeys": [
+            "transcodeBurnInSubtitles"
+          ]
+        }
+      }
+    },
+    {
+      "id": "playback.cinemaMode",
+      "category": "playback",
+      "label": "Cinema Mode",
+      "help": "Plays the server's intros before a movie.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": true,
+        "tvos": true
+      },
+      "storage": {
+        "ios": {
+          "key": "playback.cinemaMode",
+          "store": "profile"
+        },
+        "tvos": {
+          "key": "jellyfinCinemaMode",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "playback.defaultAudioTrack",
+      "category": "audio",
+      "label": "Prefer the Default Audio Track",
+      "help": "Uses the track the file marks as its default.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados"
+      ],
+      "appDefault": {
+        "ios": true
+      },
+      "storage": {
+        "ios": {
+          "key": "PlayDefaultAudioTrack",
+          "store": "server"
+        }
+      }
+    },
+    {
+      "id": "playback.engineStruggle",
+      "category": "playback",
+      "label": "If Playback Struggles",
+      "help": "What happens when a file is too heavy for the device.",
+      "type": "enum",
+      "class": "manageable",
+      "cases": [
+        {
+          "value": "ask",
+          "label": "Ask"
+        },
+        {
+          "value": "automatic",
+          "label": "Switch Automatically"
+        },
+        {
+          "value": "stayOnDevice",
+          "label": "Stay On-Device"
+        }
+      ],
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": "ask",
+        "tvos": "ask"
+      },
+      "storage": {
+        "ios": {
+          "key": "playback.engineStruggle",
+          "store": "profile"
+        },
+        "tvos": {
+          "key": "jellyfinEngineStruggle",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "playback.externalPlayer",
+      "category": "playback",
+      "label": "Play Jellyfin in VidHub",
+      "help": "Can only be turned off: on needs another app on the Apple TV.",
+      "type": "bool",
+      "class": "offOnly",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": false
+      },
+      "storage": {
+        "tvos": {
+          "key": "playInVidHub",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "playback.forceTranscode",
+      "category": "playback",
+      "label": "Always Transcode",
+      "help": "Asks the server to convert everything. On Apple TV this covers playback on the local network.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": false,
+        "tvos": false
+      },
+      "storage": {
+        "ios": {
+          "key": "playback.forceTranscode",
+          "store": "profile"
+        },
+        "tvos": {
+          "key": "transcodeForceLocalMode",
+          "store": "jellyfin",
+          "encoding": "offAlways",
+          "extraKeys": [
+            "transcodeForceLocal"
+          ]
+        }
+      }
+    },
+    {
+      "id": "playback.hdr",
+      "category": "playback",
+      "label": "HDR and Dolby Vision",
+      "help": "Plays HDR and Dolby Vision where the device and screen support them.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": true,
+        "tvos": false
+      },
+      "storage": {
+        "ios": {
+          "key": "playback.hdr",
+          "store": "profile"
+        },
+        "tvos": {
+          "key": "jellyfinEnableHDR",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "playback.hlsSegmentSeconds",
+      "category": "quality",
+      "label": "HLS Segment Length",
+      "help": "Fixed by Apple's streaming rules.",
+      "type": "int",
+      "class": "notManageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "storage": {
+        "tvos": {
+          "key": "hlsSegmentLengthSeconds",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "playback.hwDecodeTranscodeBitrateMbps",
+      "category": "quality",
+      "label": "Hardware Decode Transcode Bitrate",
+      "help": "A troubleshooting value for one Apple TV.",
+      "type": "int",
+      "class": "notManageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "storage": {
+        "tvos": {
+          "key": "hwDecodeTranscodeBitrateMbps",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "playback.losslessSurroundAudio",
+      "category": "audio",
+      "label": "Lossless Surround Audio",
+      "help": "Keeps surround sound lossless where the device can play it.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": true,
+        "tvos": true
+      },
+      "storage": {
+        "ios": {
+          "key": "playback.losslessSurroundAudio",
+          "store": "profile"
+        },
+        "tvos": {
+          "key": "jellyfinLosslessSurroundAudio",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "playback.objectAudio",
+      "category": "audio",
+      "label": "Object Audio (Atmos / DTS:X)",
+      "help": "How titles with height channels are played.",
+      "type": "enum",
+      "class": "manageable",
+      "cases": [
+        {
+          "value": "automatic",
+          "label": "Automatic"
+        },
+        {
+          "value": "alwaysRenderHeights",
+          "label": "Always Render Heights"
+        },
+        {
+          "value": "alwaysLossless",
+          "label": "Always Lossless"
+        }
+      ],
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": "automatic",
+        "tvos": "automatic"
+      },
+      "storage": {
+        "ios": {
+          "key": "playback.objectAudio",
+          "store": "profile"
+        },
+        "tvos": {
+          "key": "jellyfinObjectAudio",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "playback.onDevice",
+      "category": "playback",
+      "label": "On-Device Playback",
+      "help": "Plays original files on the device instead of asking the server to convert them.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": true,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": true,
+        "tvos": true
+      },
+      "storage": {
+        "ios": {
+          "key": "playback.originalOnDevice",
+          "store": "profile"
+        },
+        "tvos": {
+          "key": "jellyfinPlayOriginalOnDevice",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "playback.openNowPlayingOnReturn",
+      "category": "playback",
+      "label": "Open Now Playing on Return",
+      "help": "Shows Now Playing when returning to the app while music plays.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": false
+      },
+      "storage": {
+        "tvos": {
+          "key": "openNowPlayingOnReturn",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "playback.pictureSubtitleText",
+      "category": "subtitles",
+      "label": "Show Picture Subtitles as Text",
+      "help": "Reads picture subtitles and shows them as text.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": false,
+        "tvos": false
+      },
+      "storage": {
+        "ios": {
+          "key": "playback.pictureSubtitleText",
+          "store": "profile"
+        },
+        "tvos": {
+          "key": "playback.pictureSubtitleText",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "playback.prioritizeForcedSubtitle",
+      "category": "subtitles",
+      "label": "Prioritize Forced Subtitles",
+      "help": "Picks a forced subtitle track first.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": false
+      },
+      "storage": {
+        "tvos": {
+          "key": "jellyfinPrioritizeForcedSubtitle",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "playback.quality.cellular",
+      "category": "quality",
+      "label": "Cellular Streaming Limit",
+      "help": "The highest streaming bitrate on a cellular connection. People can still choose lower.",
+      "type": "int",
+      "class": "manageable",
+      "cases": [
+        {
+          "value": 0,
+          "label": "No limit"
+        },
+        {
+          "value": 40000000,
+          "label": "40 Mbps"
+        },
+        {
+          "value": 20000000,
+          "label": "20 Mbps"
+        },
+        {
+          "value": 12000000,
+          "label": "12 Mbps"
+        },
+        {
+          "value": 8000000,
+          "label": "8 Mbps"
+        },
+        {
+          "value": 4000000,
+          "label": "4 Mbps"
+        },
+        {
+          "value": 2000000,
+          "label": "2 Mbps"
+        },
+        {
+          "value": 1000000,
+          "label": "1 Mbps"
+        },
+        {
+          "value": 720000,
+          "label": "720 kbps"
+        }
+      ],
+      "min": 0,
+      "max": 500000000,
+      "unit": "bps",
+      "ceiling": true,
+      "deviceScoped": true,
+      "featured": true,
+      "appliesOn": [
+        "ios",
+        "ipados"
+      ],
+      "appDefault": {
+        "ios": 0
+      },
+      "storage": {
+        "ios": {
+          "key": "playback.quality.cellular",
+          "store": "device",
+          "encoding": "streamingQuality"
+        }
+      }
+    },
+    {
+      "id": "playback.quality.wifi",
+      "category": "quality",
+      "label": "Streaming Limit",
+      "help": "The highest streaming bitrate on Wi-Fi and Ethernet, at home and away. People can still choose lower. Files stored on the device are not limited.",
+      "type": "int",
+      "class": "manageable",
+      "cases": [
+        {
+          "value": 0,
+          "label": "No limit"
+        },
+        {
+          "value": 40000000,
+          "label": "40 Mbps"
+        },
+        {
+          "value": 20000000,
+          "label": "20 Mbps"
+        },
+        {
+          "value": 12000000,
+          "label": "12 Mbps"
+        },
+        {
+          "value": 8000000,
+          "label": "8 Mbps"
+        },
+        {
+          "value": 4000000,
+          "label": "4 Mbps"
+        },
+        {
+          "value": 2000000,
+          "label": "2 Mbps"
+        },
+        {
+          "value": 1000000,
+          "label": "1 Mbps"
+        },
+        {
+          "value": 720000,
+          "label": "720 kbps"
+        }
+      ],
+      "min": 0,
+      "max": 500000000,
+      "unit": "bps",
+      "ceiling": true,
+      "deviceScoped": false,
+      "featured": true,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": 0,
+        "tvos": 0
+      },
+      "storage": {
+        "ios": {
+          "key": "playback.quality.wifi",
+          "store": "profile",
+          "encoding": "streamingQuality"
+        },
+        "tvos": {
+          "key": "remoteStreamingBitrateLimitMbps",
+          "store": "jellyfin",
+          "encoding": "megabits"
+        }
+      }
+    },
+    {
+      "id": "playback.remuxHDR",
+      "category": "playback",
+      "label": "Smooth HDR for MP4 Files",
+      "help": "Sends HDR .mp4 and .mov files as a stream for smoother playback.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": true
+      },
+      "storage": {
+        "tvos": {
+          "key": "jellyfinRemuxHDRContent",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "playback.skipGraceSeconds",
+      "category": "playback",
+      "label": "Auto-Skip Countdown",
+      "help": "Seconds to cancel before an intro or the credits are skipped.",
+      "type": "int",
+      "class": "manageable",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "unit": "seconds",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": 7
+      },
+      "storage": {
+        "tvos": {
+          "key": "jellyfinAutoSkipGracePeriodSeconds",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "playback.skipIntroCredits",
+      "category": "playback",
+      "label": "Auto Skip Intro & Outro",
+      "help": "Skips intros and credits when the server knows where they are.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": true,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": false
+      },
+      "storage": {
+        "tvos": {
+          "key": "jellyfinAutoSkipIntroOutro",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "playback.subtitleLanguage",
+      "category": "subtitles",
+      "label": "Subtitle Language",
+      "help": "The subtitle language JellySee picks first.",
+      "type": "enum",
+      "class": "manageable",
+      "cases": [
+        {
+          "value": "ar",
+          "label": "Arabic"
+        },
+        {
+          "value": "bn",
+          "label": "Bengali"
+        },
+        {
+          "value": "zh",
+          "label": "Chinese"
+        },
+        {
+          "value": "cs",
+          "label": "Czech"
+        },
+        {
+          "value": "da",
+          "label": "Danish"
+        },
+        {
+          "value": "nl",
+          "label": "Dutch"
+        },
+        {
+          "value": "en",
+          "label": "English"
+        },
+        {
+          "value": "fi",
+          "label": "Finnish"
+        },
+        {
+          "value": "fr",
+          "label": "French"
+        },
+        {
+          "value": "de",
+          "label": "German"
+        },
+        {
+          "value": "el",
+          "label": "Greek"
+        },
+        {
+          "value": "he",
+          "label": "Hebrew"
+        },
+        {
+          "value": "hi",
+          "label": "Hindi"
+        },
+        {
+          "value": "hu",
+          "label": "Hungarian"
+        },
+        {
+          "value": "is",
+          "label": "Icelandic"
+        },
+        {
+          "value": "id",
+          "label": "Indonesian"
+        },
+        {
+          "value": "it",
+          "label": "Italian"
+        },
+        {
+          "value": "ja",
+          "label": "Japanese"
+        },
+        {
+          "value": "ko",
+          "label": "Korean"
+        },
+        {
+          "value": "ms",
+          "label": "Malay"
+        },
+        {
+          "value": "no",
+          "label": "Norwegian"
+        },
+        {
+          "value": "pl",
+          "label": "Polish"
+        },
+        {
+          "value": "pt",
+          "label": "Portuguese"
+        },
+        {
+          "value": "ru",
+          "label": "Russian"
+        },
+        {
+          "value": "es",
+          "label": "Spanish"
+        },
+        {
+          "value": "sv",
+          "label": "Swedish"
+        },
+        {
+          "value": "ta",
+          "label": "Tamil"
+        },
+        {
+          "value": "te",
+          "label": "Telugu"
+        },
+        {
+          "value": "th",
+          "label": "Thai"
+        },
+        {
+          "value": "tr",
+          "label": "Turkish"
+        },
+        {
+          "value": "vi",
+          "label": "Vietnamese"
+        }
+      ],
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": true,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "storage": {
+        "ios": {
+          "key": "SubtitleLanguagePreference",
+          "store": "server",
+          "encoding": "language"
+        },
+        "tvos": {
+          "key": "jellyfinPreferredSubtitleLanguage",
+          "store": "jellyfin",
+          "encoding": "language"
+        }
+      }
+    },
+    {
+      "id": "playback.subtitleMode",
+      "category": "subtitles",
+      "label": "Show Subtitles",
+      "help": "When subtitles turn on by themselves. Apple TV supports Default and Smart only.",
+      "type": "enum",
+      "class": "manageable",
+      "cases": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "smart",
+          "label": "Smart"
+        },
+        {
+          "value": "always",
+          "label": "Always (iPhone and iPad)"
+        },
+        {
+          "value": "onlyForced",
+          "label": "Only Forced (iPhone and iPad)"
+        },
+        {
+          "value": "none",
+          "label": "None (iPhone and iPad)"
+        }
+      ],
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": true,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": "default",
+        "tvos": "default"
+      },
+      "storage": {
+        "ios": {
+          "key": "SubtitleMode",
+          "store": "server",
+          "encoding": "capitalized"
+        },
+        "tvos": {
+          "key": "jellyfinSubtitleMode",
+          "store": "jellyfin",
+          "supports": [
+            "default",
+            "smart"
+          ]
+        }
+      }
+    },
+    {
+      "id": "playback.swipeToScrub",
+      "category": "playback",
+      "label": "Swipe to Seek",
+      "help": "Lets a swipe on the remote pick a new position.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": true
+      },
+      "storage": {
+        "tvos": {
+          "key": "jellyfinSwipeToScrub",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "playback.transcode.audioCodec",
+      "category": "transcoding",
+      "label": "Audio Codec",
+      "help": "For Custom transcode quality.",
+      "type": "enum",
+      "class": "manageable",
+      "cases": [
+        {
+          "value": "auto",
+          "label": "Automatic"
+        },
+        {
+          "value": "aac",
+          "label": "AAC"
+        },
+        {
+          "value": "ac3",
+          "label": "Dolby Digital"
+        },
+        {
+          "value": "eac3",
+          "label": "Dolby Digital Plus"
+        },
+        {
+          "value": "flac",
+          "label": "FLAC"
+        }
+      ],
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": "auto"
+      },
+      "storage": {
+        "tvos": {
+          "key": "transcodeAudioCodec",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "playback.transcode.maxAudioBitrateKbps",
+      "category": "transcoding",
+      "label": "Audio Bitrate",
+      "help": "For Custom transcode quality.",
+      "type": "enum",
+      "class": "manageable",
+      "cases": [
+        {
+          "value": 0,
+          "label": "Automatic"
+        },
+        {
+          "value": 128,
+          "label": "128 kbps"
+        },
+        {
+          "value": 192,
+          "label": "192 kbps"
+        },
+        {
+          "value": 256,
+          "label": "256 kbps"
+        },
+        {
+          "value": 320,
+          "label": "320 kbps"
+        },
+        {
+          "value": 384,
+          "label": "384 kbps"
+        },
+        {
+          "value": 640,
+          "label": "640 kbps"
+        }
+      ],
+      "unit": "kbps",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": 0
+      },
+      "storage": {
+        "tvos": {
+          "key": "transcodeMaxAudioBitrateKbps",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "playback.transcode.maxAudioChannels",
+      "category": "transcoding",
+      "label": "Max Audio Channels",
+      "help": "For Custom transcode quality.",
+      "type": "enum",
+      "class": "manageable",
+      "cases": [
+        {
+          "value": 0,
+          "label": "Original"
+        },
+        {
+          "value": 1,
+          "label": "Mono"
+        },
+        {
+          "value": 2,
+          "label": "Stereo"
+        },
+        {
+          "value": 6,
+          "label": "5.1"
+        },
+        {
+          "value": 8,
+          "label": "7.1"
+        }
+      ],
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": 0
+      },
+      "storage": {
+        "tvos": {
+          "key": "transcodeMaxAudioChannels",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "playback.transcode.maxBitrateMbps",
+      "category": "transcoding",
+      "label": "Max Bitrate",
+      "help": "For Custom transcode quality. 0 keeps the original.",
+      "type": "int",
+      "class": "manageable",
+      "min": 0,
+      "max": 500,
+      "step": 1,
+      "unit": "Mbps",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": 0
+      },
+      "storage": {
+        "tvos": {
+          "key": "transcodeMaxBitrateMbps",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "playback.transcode.maxFramerate",
+      "category": "transcoding",
+      "label": "Max Framerate",
+      "help": "For Custom transcode quality.",
+      "type": "enum",
+      "class": "manageable",
+      "cases": [
+        {
+          "value": "original",
+          "label": "Original"
+        },
+        {
+          "value": "p60",
+          "label": "60 fps"
+        },
+        {
+          "value": "p50",
+          "label": "50 fps"
+        },
+        {
+          "value": "p30",
+          "label": "30 fps"
+        },
+        {
+          "value": "p25",
+          "label": "25 fps"
+        },
+        {
+          "value": "p24",
+          "label": "24 fps"
+        }
+      ],
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": "original"
+      },
+      "storage": {
+        "tvos": {
+          "key": "transcodeMaxFramerate",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "playback.transcode.maxResolution",
+      "category": "transcoding",
+      "label": "Max Resolution",
+      "help": "For Custom transcode quality.",
+      "type": "enum",
+      "class": "manageable",
+      "cases": [
+        {
+          "value": "original",
+          "label": "Original"
+        },
+        {
+          "value": "uhd2160",
+          "label": "4K"
+        },
+        {
+          "value": "p1440",
+          "label": "1440p"
+        },
+        {
+          "value": "p1080",
+          "label": "1080p"
+        },
+        {
+          "value": "p720",
+          "label": "720p"
+        },
+        {
+          "value": "p480",
+          "label": "480p"
+        },
+        {
+          "value": "p360",
+          "label": "360p"
+        }
+      ],
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": "original"
+      },
+      "storage": {
+        "tvos": {
+          "key": "transcodeMaxResolution",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "playback.transcode.preset",
+      "category": "transcoding",
+      "label": "Transcode Quality",
+      "help": "The rows below it apply only when this is Custom.",
+      "type": "enum",
+      "class": "manageable",
+      "cases": [
+        {
+          "value": "auto",
+          "label": "Automatic"
+        },
+        {
+          "value": "uhd4kHigh",
+          "label": "4K High"
+        },
+        {
+          "value": "p1080High",
+          "label": "1080p High"
+        },
+        {
+          "value": "p1080Medium",
+          "label": "1080p Medium"
+        },
+        {
+          "value": "p720DataSaver",
+          "label": "720p Data Saver"
+        },
+        {
+          "value": "custom",
+          "label": "Custom"
+        }
+      ],
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": "auto"
+      },
+      "storage": {
+        "tvos": {
+          "key": "transcodeQualityPreset",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "playback.transcode.videoCodec",
+      "category": "transcoding",
+      "label": "Video Codec",
+      "help": "For Custom transcode quality.",
+      "type": "enum",
+      "class": "manageable",
+      "cases": [
+        {
+          "value": "auto",
+          "label": "Automatic"
+        },
+        {
+          "value": "hevc",
+          "label": "HEVC"
+        },
+        {
+          "value": "h264",
+          "label": "H.264"
+        },
+        {
+          "value": "av1",
+          "label": "AV1"
+        }
+      ],
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": "auto"
+      },
+      "storage": {
+        "tvos": {
+          "key": "transcodeVideoCodec",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "playback.upNext",
+      "category": "playback",
+      "label": "Up Next Preview",
+      "help": "Shows the next episode's card near the end of an episode.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": true,
+        "tvos": true
+      },
+      "storage": {
+        "ios": {
+          "key": "playback.upNext",
+          "store": "profile"
+        },
+        "tvos": {
+          "key": "jellyfinUpNextCard",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
+      "id": "privacy.hideServerAddress",
+      "category": "privacy",
+      "label": "Hide Server Address",
+      "help": "Hides the server's address in Settings.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": true,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": false,
+        "tvos": false
+      },
+      "storage": {
+        "ios": {
+          "key": "privacy.hideServerAddress",
+          "store": "device"
+        },
+        "tvos": {
+          "key": "jellyfinHideServerIP",
+          "store": "standard"
+        }
+      }
+    },
+    {
+      "id": "privacy.profileLock",
+      "category": "privacy",
+      "label": "Profile PIN and Face ID",
+      "help": "Protection that belongs to the device.",
+      "type": "string",
+      "class": "notManageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "storage": {
+        "ios": {
+          "key": "profile.pin",
+          "store": "keychain"
+        },
+        "tvos": {
+          "key": "profile.pin",
+          "store": "keychain"
+        }
+      }
+    },
+    {
+      "id": "search.scope",
+      "category": "requests",
+      "label": "Search Scope",
+      "help": "Remembers the last view.",
+      "type": "string",
+      "class": "notManageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados"
+      ],
+      "storage": {
+        "ios": {
+          "key": "search.scope",
+          "store": "profile"
+        }
+      }
+    },
+    {
+      "id": "seerr.catalog.hideIncompleteMetadata",
+      "category": "discover",
+      "label": "Hide Titles with Incomplete Info",
+      "help": "Leaves out titles without a poster or details.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": false,
+        "tvos": false
+      },
+      "storage": {
+        "ios": {
+          "key": "catalog.hideIncompleteMetadata",
+          "store": "seerr"
+        },
+        "tvos": {
+          "key": "seerrHideIncompleteMetadata",
+          "store": "seerr"
+        }
+      }
+    },
+    {
+      "id": "seerr.detail.recommendedToRequest",
+      "category": "requests",
+      "label": "Recommended to Request",
+      "help": "Suggests titles to request on a movie or show's page.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados"
+      ],
+      "appDefault": {
+        "ios": true
+      },
+      "storage": {
+        "ios": {
+          "key": "bridges.recommendedToRequest",
+          "store": "seerr"
+        }
+      }
+    },
+    {
+      "id": "seerr.discover.hero",
+      "category": "discover",
+      "label": "Discover Hero Carousel",
+      "help": "The large featured titles at the top of Discover.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": true,
+        "tvos": true
+      },
+      "storage": {
+        "ios": {
+          "key": "discover.hero.enabled",
+          "store": "seerr"
+        },
+        "tvos": {
+          "key": "seerrDiscoverHeroEnabled",
+          "store": "seerr"
+        }
+      }
+    },
+    {
+      "id": "seerr.discover.heroDescriptions",
+      "category": "discover",
+      "label": "Show Discover Descriptions",
+      "help": "Shows the description in Discover's hero carousel.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados"
+      ],
+      "appDefault": {
+        "ios": true
+      },
+      "storage": {
+        "ios": {
+          "key": "discover.hero.descriptions",
+          "store": "seerr"
+        }
+      }
+    },
+    {
+      "id": "seerr.discover.heroRequiresTrailer",
+      "category": "discover",
+      "label": "Only Feature Titles with Trailers",
+      "help": "Leaves titles without a trailer out of Discover's hero.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": false,
+        "tvos": false
+      },
+      "storage": {
+        "ios": {
+          "key": "discover.hero.requiresTrailer",
+          "store": "seerr"
+        },
+        "tvos": {
+          "key": "seerrDiscoverHeroRequiresTrailer",
+          "store": "seerr"
+        }
+      }
+    },
+    {
+      "id": "seerr.discover.heroTrailers",
+      "category": "discover",
+      "label": "Discover Trailer Previews",
+      "help": "Plays trailers in Discover's hero carousel.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": true,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": true,
+        "tvos": true
+      },
+      "storage": {
+        "ios": {
+          "key": "discover.hero.autoplayTrailers",
+          "store": "seerr"
+        },
+        "tvos": {
+          "key": "seerrAutoPlayTrailerInDiscoverHero",
+          "store": "seerr"
+        }
+      }
+    },
+    {
+      "id": "seerr.discover.layout",
+      "category": "discover",
+      "label": "Discover Layout",
+      "help": "Which rows Discover shows, in order: {\"v\":1,\"rows\":[...]}. A row that is not listed is hidden.",
+      "type": "object",
+      "class": "manageable",
+      "cases": [
+        {
+          "value": "trending",
+          "label": "Trending"
+        },
+        {
+          "value": "recentlyAdded",
+          "label": "Recently Added"
+        },
+        {
+          "value": "upcomingMovies",
+          "label": "Upcoming Movies"
+        },
+        {
+          "value": "studios",
+          "label": "Studios"
+        },
+        {
+          "value": "popularMovies",
+          "label": "Popular Movies"
+        },
+        {
+          "value": "movieGenres",
+          "label": "Movie Genres"
+        },
+        {
+          "value": "upcomingSeries",
+          "label": "Upcoming Series"
+        },
+        {
+          "value": "networks",
+          "label": "Networks"
+        },
+        {
+          "value": "popularSeries",
+          "label": "Popular Series"
+        },
+        {
+          "value": "tvGenres",
+          "label": "TV Genres"
+        },
+        {
+          "value": "recentRequests",
+          "label": "Recent Requests (iPhone and iPad)"
+        },
+        {
+          "value": "watchlist",
+          "label": "Watchlist (iPhone and iPad)"
+        }
+      ],
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "storage": {
+        "ios": {
+          "key": "discover.sections",
+          "store": "seerr",
+          "encoding": "discoverLayout"
+        },
+        "tvos": {
+          "key": "discoverSectionConfig_",
+          "store": "perProfileKey",
+          "encoding": "discoverLayout"
+        }
+      }
+    },
+    {
+      "id": "seerr.discover.trailerSound",
+      "category": "discover",
+      "label": "Discover Trailer Sound",
+      "help": "Plays Discover's trailer previews with sound.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados"
+      ],
+      "appDefault": {
+        "ios": true
+      },
+      "storage": {
+        "ios": {
+          "key": "discover.hero.trailerSound",
+          "store": "seerr"
+        }
+      }
+    },
+    {
+      "id": "seerr.notifications.requests",
+      "category": "notifications",
+      "label": "Request Notifications",
+      "help": "Can only be turned off: only the person can allow notifications.",
+      "type": "bool",
+      "class": "offOnly",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados"
+      ],
+      "appDefault": {
+        "ios": false
+      },
+      "storage": {
+        "ios": {
+          "key": "notifications.requests",
+          "store": "seerr"
+        }
+      }
+    },
+    {
+      "id": "seerr.notifications.types",
+      "category": "notifications",
+      "label": "Request Notification Types",
+      "help": "Each person's own choice.",
+      "type": "int",
+      "class": "notManageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados"
+      ],
+      "storage": {
+        "ios": {
+          "key": "notifications.types",
+          "store": "seerr"
+        }
+      }
+    },
+    {
+      "id": "seerr.rememberPassword",
+      "category": "requests",
+      "label": "Remember Password",
+      "help": "Passwords never pass through the plugin.",
+      "type": "bool",
+      "class": "notManageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados"
+      ],
+      "storage": {
+        "ios": {
+          "key": "account.rememberPassword",
+          "store": "seerr"
+        }
+      }
+    },
+    {
+      "id": "seerr.request.hideRootFolder",
+      "category": "requests",
+      "label": "Hide Root Folder",
+      "help": "Hides the root folder when requesting.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": true,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": false,
+        "tvos": false
+      },
+      "storage": {
+        "ios": {
+          "key": "request.hideRootFolder",
+          "store": "seerr"
+        },
+        "tvos": {
+          "key": "seerrHideRequestRootFolder",
+          "store": "seerr"
+        }
+      }
+    },
+    {
+      "id": "seerr.request.hideTags",
+      "category": "requests",
+      "label": "Hide Tags",
+      "help": "Hides tags when requesting.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": true,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "appDefault": {
+        "ios": false,
+        "tvos": false
+      },
+      "storage": {
+        "ios": {
+          "key": "request.hideTags",
+          "store": "seerr"
+        },
+        "tvos": {
+          "key": "seerrHideRequestTags",
+          "store": "seerr"
+        }
+      }
+    },
+    {
+      "id": "seerr.requests.layout",
+      "category": "requests",
+      "label": "Requests Layout",
+      "help": "Large cards or a compact list.",
+      "type": "enum",
+      "class": "manageable",
+      "cases": [
+        {
+          "value": "rich",
+          "label": "Rich"
+        },
+        {
+          "value": "compact",
+          "label": "Compact"
+        }
+      ],
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados"
+      ],
+      "appDefault": {
+        "ios": "rich"
+      },
+      "storage": {
+        "ios": {
+          "key": "requests.layout",
+          "store": "seerr"
+        }
+      }
+    },
+    {
+      "id": "seerr.searchPromoDismissed",
+      "category": "requests",
+      "label": "Search Tip",
+      "help": "Bookkeeping.",
+      "type": "bool",
+      "class": "notManageable",
+      "ceiling": false,
+      "deviceScoped": true,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados"
+      ],
+      "storage": {
+        "ios": {
+          "key": "seerr.searchPromoDismissed",
+          "store": "device"
+        }
+      }
+    },
+    {
+      "id": "seerr.viewState",
+      "category": "requests",
+      "label": "Sorting and Filters",
+      "help": "Remembers the last view.",
+      "type": "object",
+      "class": "notManageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "storage": {
+        "ios": {
+          "key": "requests.sort",
+          "store": "seerr",
+          "extraKeys": [
+            "requests.filter",
+            "requests.scope",
+            "studios.country",
+            "networks.country",
+            "studios.pins",
+            "networks.pins",
+            "notifications.lastSeen",
+            "notifications.watch",
+            "grid.*"
+          ]
+        },
+        "tvos": {
+          "key": "movieGridSort",
+          "store": "seerr",
+          "extraKeys": [
+            "movieGridFilters",
+            "tvGridSort",
+            "tvGridFilters",
+            "genreGridSort",
+            "genreGridFilters",
+            "tvGenreGridSort",
+            "tvGenreGridFilters",
+            "studioGridSort",
+            "studioGridFilters",
+            "networkGridSort",
+            "networkGridFilters",
+            "requestListSort"
+          ]
+        }
+      }
+    },
+    {
+      "id": "subtitles.style",
+      "category": "subtitles",
+      "label": "Subtitle Style",
+      "help": "A starting style. People can always change it, because subtitles must stay readable for them. Fields: font, size, color, opacity (25, 50, 75, 100), edge, background, position.",
+      "type": "object",
+      "class": "defaultOnly",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados",
+        "tvos"
+      ],
+      "storage": {
+        "ios": {
+          "key": "subtitle.style.",
+          "store": "account",
+          "encoding": "subtitleStyle"
+        },
+        "tvos": {
+          "key": "subtitleStyleFontSize",
+          "store": "jellyfin",
+          "encoding": "subtitleStyle",
+          "extraKeys": [
+            "subtitleStyleFontColor",
+            "subtitleStyleFontFamily",
+            "subtitleStyleFontOpacity",
+            "subtitleStyleBackgroundColor",
+            "subtitleStyleTopPadding",
+            "subtitleStyleBottomPadding",
+            "subtitleStyleOutlineColor"
+          ]
+        }
+      }
+    },
+    {
+      "id": "topShelf.hideUser",
+      "category": "topShelf",
+      "label": "Hide Top Shelf User",
+      "help": "Leaves the profile's name off the Top Shelf.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": true,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": false
+      },
+      "storage": {
+        "tvos": {
+          "key": "hideTopShelfUser",
+          "store": "standard"
+        }
+      }
+    },
+    {
+      "id": "topShelf.mode",
+      "category": "topShelf",
+      "label": "Top Shelf",
+      "help": "What the Apple TV Home Screen shows for JellySee.",
+      "type": "enum",
+      "class": "manageable",
+      "cases": [
+        {
+          "value": "continueWatching",
+          "label": "Continue Watching"
+        },
+        {
+          "value": "nextUp",
+          "label": "Next Up"
+        },
+        {
+          "value": "upNext",
+          "label": "Up Next"
+        },
+        {
+          "value": "jellyfinWatchlist",
+          "label": "Watchlist"
+        },
+        {
+          "value": "favorites",
+          "label": "Favorites"
+        },
+        {
+          "value": "requests",
+          "label": "Requests"
+        },
+        {
+          "value": "trending",
+          "label": "Trending"
+        },
+        {
+          "value": "recentlyAdded",
+          "label": "Recently Added"
+        },
+        {
+          "value": "seerrWatchlist",
+          "label": "Seerr Watchlist"
+        },
+        {
+          "value": "continueListening",
+          "label": "Continue Listening"
+        }
+      ],
+      "ceiling": false,
+      "deviceScoped": true,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": "continueWatching"
+      },
+      "storage": {
+        "tvos": {
+          "key": "mode",
+          "store": "appGroup"
+        }
+      }
+    },
+    {
+      "id": "topShelf.style",
+      "category": "topShelf",
+      "label": "Top Shelf Style",
+      "help": "How the Top Shelf looks.",
+      "type": "enum",
+      "class": "manageable",
+      "cases": [
+        {
+          "value": "posterRow",
+          "label": "Poster Row"
+        },
+        {
+          "value": "cinematicDetails",
+          "label": "Cinematic with Details"
+        },
+        {
+          "value": "cinematicMinimal",
+          "label": "Cinematic"
+        },
+        {
+          "value": "banner",
+          "label": "Banner"
+        }
+      ],
+      "ceiling": false,
+      "deviceScoped": true,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": "posterRow"
+      },
+      "storage": {
+        "tvos": {
+          "key": "style",
+          "store": "appGroup"
+        }
+      }
+    },
+    {
+      "id": "topShelf.youTubeTrailers",
+      "category": "topShelf",
+      "label": "YouTube Trailers in Top Shelf",
+      "help": "Experimental: fetches low quality trailers from YouTube.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": true,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": false
+      },
+      "storage": {
+        "tvos": {
+          "key": "topShelfYouTubeTrailers",
+          "store": "standard"
+        }
+      }
+    },
+    {
+      "id": "trailers.playInApp",
+      "category": "playback",
+      "label": "Play Trailers In App",
+      "help": "Plays trailers in JellySee instead of the YouTube app.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": true,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": false
+      },
+      "storage": {
+        "tvos": {
+          "key": "playTrailerInApp",
+          "store": "standard"
+        }
+      }
+    },
+    {
+      "id": "viewState.other",
+      "category": "browsing",
+      "label": "Other Remembered Views",
+      "help": "Remembers the last view.",
+      "type": "object",
+      "class": "notManageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "ios",
+        "ipados"
+      ],
+      "storage": {
+        "ios": {
+          "key": "music.playlists.grid",
+          "store": "device",
+          "extraKeys": [
+            "music.playlists.sort"
+          ]
+        }
+      }
+    }
+  ],
+  "templates": [
+    {
+      "id": "open",
+      "name": "Open",
+      "summary": "Everyone keeps their own settings. Start here and change what you need.",
+      "unlisted": "user",
+      "settings": {}
+    },
+    {
+      "id": "family",
+      "name": "Family",
+      "summary": "Friendlier starting values for a shared home. Nothing is locked: people can change everything.",
+      "unlisted": "user",
+      "settings": {
+        "home.hideSpoilers": {
+          "mode": "default",
+          "value": true
+        },
+        "playback.autoPlayNext": {
+          "mode": "default",
+          "value": true
+        },
+        "seerr.request.hideRootFolder": {
+          "mode": "default",
+          "value": true
+        },
+        "seerr.request.hideTags": {
+          "mode": "default",
+          "value": true
+        },
+        "browse.genreArtworkRating": {
+          "mode": "default",
+          "value": "family"
+        }
+      }
+    },
+    {
+      "id": "limited",
+      "name": "Slow Connection (Limits Locked)",
+      "summary": "Limits streaming to 8 Mbps, cellular to 4 Mbps and downloads to 8 Mbps. Everything else stays free.",
+      "unlisted": "user",
+      "settings": {
+        "playback.quality.wifi": {
+          "mode": "enforced",
+          "value": 8000000
+        },
+        "playback.quality.cellular": {
+          "mode": "enforced",
+          "value": 4000000
+        },
+        "downloads.quality": {
+          "mode": "enforced",
+          "value": 8000000
+        }
+      }
+    },
+    {
+      "id": "kids",
+      "name": "Kids (Everything Locked)",
+      "summary": "Locks every setting except language, subtitles, appearance and audiobook controls. Trailers and online lookups are off.",
+      "unlisted": "locked",
+      "settings": {
+        "appearance.theme": {
+          "mode": "user"
+        },
+        "playback.audioLanguage": {
+          "mode": "user"
+        },
+        "playback.subtitleLanguage": {
+          "mode": "user"
+        },
+        "playback.subtitleMode": {
+          "mode": "user"
+        },
+        "playback.autoSelectSubtitle": {
+          "mode": "user"
+        },
+        "playback.prioritizeForcedSubtitle": {
+          "mode": "user"
+        },
+        "playback.pictureSubtitleText": {
+          "mode": "user"
+        },
+        "audiobooks.defaultSpeed": {
+          "mode": "user"
+        },
+        "audiobooks.skipBack": {
+          "mode": "user"
+        },
+        "audiobooks.skipForward": {
+          "mode": "user"
+        },
+        "home.hideSpoilers": {
+          "mode": "enforced",
+          "value": true
+        },
+        "home.heroTrailers": {
+          "mode": "enforced",
+          "value": false
+        },
+        "seerr.discover.heroTrailers": {
+          "mode": "enforced",
+          "value": false
+        },
+        "music.onlineLyrics": {
+          "mode": "enforced",
+          "value": false
+        },
+        "browse.genreArtworkRating": {
+          "mode": "enforced",
+          "value": "family"
+        },
+        "seerr.request.hideRootFolder": {
+          "mode": "enforced",
+          "value": true
+        },
+        "seerr.request.hideTags": {
+          "mode": "enforced",
+          "value": true
+        }
+      }
+    }
+  ]
+}

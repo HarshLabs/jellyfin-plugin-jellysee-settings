@@ -1,0 +1,474 @@
+/* The legacy dashboard's overflow:hidden would become the sticky scrollport. */
+#jellySeePage > [data-role=content] { overflow:visible }
+.jsset {
+    --canvas:var(--jf-palette-background-default,#101010);
+    --paper:var(--jf-palette-background-paper,#202020);
+    --ink:var(--jf-palette-text-primary,#fff);
+    --secondary:var(--jf-palette-text-secondary,#bcbcbc);
+    --line:var(--jf-palette-divider,#383838);
+    --hover:var(--jf-palette-action-hover,#282828);
+    --edge:#868686;
+    --accent:#46bfe9;
+    --selected:#113749;
+    --on-accent:#08191f;
+    --warning:#ffdf98;
+    --notice:#382b12;
+    --danger:#ff9999;
+    --target:44px;
+    --base:1rem;
+    --radius:12px;
+    --divider:1px solid var(--line);
+    color-scheme:dark;
+    color:var(--ink);
+    background:var(--canvas);
+    font-family:inherit;
+    font-size:var(--base);
+    line-height:1.5;
+    font-variant-numeric:tabular-nums;
+    container:settings / inline-size;
+    max-width:min(80rem,1248px);
+    margin:auto;
+    padding:8px 0 24px;
+    overflow-wrap:break-word;
+}
+html:is([data-theme="light"],[data-theme="appletv"]) .jsset {
+    --canvas:var(--jf-palette-background-default,#f2f2f2);
+    --paper:var(--jf-palette-background-paper,#fff);
+    --ink:var(--jf-palette-text-primary,#191919);
+    --secondary:var(--jf-palette-text-secondary,#505050);
+    --line:var(--jf-palette-divider,#d0d0d0);
+    --hover:var(--jf-palette-action-hover,#dedede);
+    --edge:#707070;
+    --accent:#005f82;
+    --selected:#d5ebf4;
+    --on-accent:#fff;
+    --warning:#583900;
+    --notice:#ffedc4;
+    --danger:#a51e21;
+    color-scheme:light;
+}
+@media (any-pointer:coarse) { .jsset { --base:max(16px,1rem) } }
+.jsset *, .jsset *::before, .jsset *::after { box-sizing:border-box; min-width:0 }
+.jsset [hidden] { display:none!important }
+.jsset :is(h1,h2,h3,h4,p,small) {
+    color:inherit; padding:0; margin:0; font:inherit; text-transform:none; letter-spacing:normal;
+}
+.jsset :is(h1,h2,h3,h4) { line-height:1.25; font-weight:600 }
+.jsset h1 { color:var(--secondary); font-weight:400; margin-bottom:4px }
+.jsset h1:not(:has(~ .tabs)) { margin-bottom:24px }
+.jsset > small { margin-bottom:8px }
+.jsset h2 { font-size:calc(var(--base)*1.5) }
+.jsset h3 { font-size:calc(var(--base)*1.2) }
+.jsset strong { font-weight:600 }
+.jsset small { display:block; font-size:calc(var(--base)*.875); color:var(--secondary) }
+.jsset :is(p,small,.notice) { max-width:72ch }
+.jsset :is(button,input,select,summary,a,label) {
+    margin:0; font:inherit; line-height:1.4; letter-spacing:normal; text-transform:none;
+    color:inherit; max-width:100%; min-height:var(--target); white-space:normal;
+    scroll-margin-block:5rem calc(6rem + env(safe-area-inset-bottom));
+}
+.jsset :is(button,input,select) {
+    padding:8px 12px; border:1px solid var(--edge); border-radius:8px;
+    background:transparent; box-shadow:none; text-shadow:none;
+}
+.jsset .dropdown { display:inline-grid; position:relative; max-width:100%; grid-template-columns:minmax(0,1fr) }
+.jsset .dropdown select { appearance:none; width:100%; padding-inline-end:36px; text-overflow:ellipsis }
+.jsset .dropdown::after { position:absolute; inset-inline-end:14px; top:calc(50% - 4px); pointer-events:none }
+.jsset input::placeholder { opacity:1; color:var(--secondary) }
+.jsset option,.jsset optgroup { background:var(--paper); color:var(--ink) }
+.jsset :is(button,summary,select,label:has(input[type=checkbox])) { cursor:pointer }
+.jsset :is(button,a,summary) { touch-action:manipulation }
+.jsset button { appearance:none; font-weight:600; overflow-wrap:break-word }
+.jsset :is(a,.link) { color:var(--accent) }
+.jsset :is(a,summary) { align-content:center; padding-block:8px }
+.jsset a { display:inline-block; text-decoration:underline }
+.jsset summary { font-weight:600 }
+.jsset summary small { display:inline; margin-inline-start:12px; font-weight:400 }
+.jsset :is(.tabs button,.link,.actions button) { border:0; padding:8px; background:none }
+/* A tap must not leave the pointer colour behind. */
+@media (hover:hover) { .jsset :is(button:not(.primary,:disabled,[aria-current=true]),summary,select,.rules label:not(:has(:checked)),.switch label:not(:has(:checked))):hover { background-color:var(--hover) } }
+.jsset button.primary { color:var(--on-accent); background:var(--accent); border-color:var(--accent) }
+.jsset button.danger { color:var(--danger); border-color:currentColor }
+.jsset :is(.link,.danger):hover { text-decoration:underline }
+.jsset button:disabled { cursor:default; color:var(--secondary) }
+.jsset button.primary:disabled { background:none; border-color:var(--line) }
+.jsset :focus-visible,.jsset .switcher label:has(:focus-visible) {
+    outline:3px solid var(--accent); outline-offset:2px;
+}
+.jsset input:is([type=search],[type=url]) { width:100% }
+.jsset input[type=checkbox] {
+    flex:none; width:20px; height:20px; min-height:20px; padding:0; cursor:pointer; accent-color:var(--accent);
+}
+.jsset input[type=radio] {
+    flex:none; appearance:none; width:22px; height:22px; min-height:22px; padding:0; margin:0; border:2px solid var(--edge); border-radius:50%; cursor:pointer;
+}
+.jsset input[type=radio]:checked { border:7px solid var(--accent) }
+.jsset :is(.row,label,.line,.tabs,.bar,.controls,.footer,.heading,.invite) {
+    display:flex; flex-wrap:wrap; align-items:center; gap:8px;
+}
+.jsset :is(.heading,.line) { justify-content:space-between }
+.jsset .grow { flex:1 1 16rem }
+.jsset .row { margin-block:12px }
+.jsset .line { border-top:var(--divider); padding-block:8px; gap:8px 16px }
+.jsset .panel { margin-bottom:32px }
+.jsset .panel + .panel { border-top:var(--divider); padding-top:24px }
+.jsset .panel > :is(p,h2,small,button,label,.service),.jsset .sheet-body > :is(p,h2,label) { margin-bottom:12px }
+.jsset .panel > h3 { margin-block:24px 12px }
+.jsset .notice { border-radius:8px; background:var(--notice); color:var(--warning); padding:12px 16px; margin-block:8px }
+.jsset .ok,.jsset [role=status]:not(:empty) { margin-bottom:12px }
+.jsset .tabs { border-bottom:var(--divider); gap:16px; margin-bottom:24px }
+.jsset .tabs button {
+    color:var(--secondary); font-weight:400; border-radius:0; border-bottom:3px solid transparent;
+}
+.jsset .tabs button:first-child { margin-inline-start:-8px }
+.jsset .tabs button[aria-current=true] { color:var(--ink); border-color:var(--accent); font-weight:600 }
+/* Loading: the page's own layout with quiet placeholders, so nothing moves when the settings arrive. */
+.jsset .tabs button:disabled { cursor:default; opacity:1 }
+.jsset .unseen { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.jsset .ghost { display:inline-block; vertical-align:baseline; width:9rem; max-width:100%; height:.7em; border-radius:4px; background:var(--line) }
+.jsset .ghost.xs { width:2rem }
+.jsset .ghost.s { width:4.5rem }
+.jsset .ghost.l { width:13rem }
+.jsset .ghost.person { width:min(11rem,60%); height:1.6rem; margin-block:10px; border-radius:6px }
+.jsset .loading .desktop .ghost { display:block; margin:16px 0 28px }
+.jsset .loading .field { height:44px; margin-top:-6px; border:1px solid var(--line); border-radius:8px }
+.jsset .loading .field + .field { height:46px; margin-top:12px }
+.jsset .loading .open::after { visibility:hidden }
+.jsset .loading .decision { height:calc(var(--base)*1.125); line-height:1 }
+/* A fast page never shows the placeholders. A slow one breathes, so it reads as working. */
+.jsset .ghosts { animation:arrive .25s .15s both }
+.jsset .ghosts .ghost { animation:breathe 1.4s .4s ease-in-out infinite alternate }
+.jsset .slow { height:0; overflow:hidden; visibility:hidden; animation:late 0s 8s forwards }
+.jsset .slow p { padding-bottom:16px }
+.jsset .slow button { margin-bottom:20px }
+@keyframes arrive { from { opacity:0 } }
+@keyframes breathe { to { opacity:.45 } }
+@keyframes late { to { height:auto; overflow:visible; visibility:visible } }
+@media (prefers-reduced-motion:reduce) { .jsset :is(.ghosts,.ghosts .ghost) { animation:none } }
+/* What will be saved, then where it has arrived. */
+.jsset .bar {
+    position:sticky; bottom:0; z-index:3; background:var(--paper); border-top:var(--divider);
+    padding:12px 20px calc(12px + env(safe-area-inset-bottom)); margin-top:24px; justify-content:flex-end;
+}
+.jsset .bar p { display:flex; align-items:center; gap:8px }
+.jsset .bar strong { overflow-wrap:anywhere }
+.jsset .detail { display:flex; flex-wrap:wrap; align-items:center; gap:0 12px }
+.jsset .detail .link { min-height:var(--target); padding:0 4px; font-size:calc(var(--base)*.875); text-decoration:underline }
+.jsset .bar[data-stuck] { border-color:var(--danger) }
+.jsset .bar[data-stuck] strong { color:var(--danger) }
+.jsset .bar .changes { flex:1 0 100%; max-height:40dvh; overflow:auto; border-bottom:var(--divider); margin-bottom:4px }
+.jsset .bar .change { display:flex; align-items:center; gap:12px; padding-block:8px }
+.jsset .bar .change:last-child { border:0 }
+.jsset .bar .change p { display:block }
+
+/* The people list. The same list opens in a sheet when there is no room beside the settings. */
+.jsset .icon { flex:none; width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round }
+.jsset .icon.tick { width:18px; height:18px; stroke-width:2.5; color:var(--accent) }
+.jsset .layout { display:grid; grid-template-columns:18rem minmax(0,1fr); gap:32px }
+.jsset .desktop { padding-inline-end:20px; border-inline-end:var(--divider) }
+.jsset .people .section { border-top:var(--divider); margin-top:10px; padding-top:6px }
+.jsset .line-head { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:var(--target); padding-inline-start:10px }
+.jsset .line-head h3 { font-size:var(--base) }
+.jsset .total { margin-inline-start:6px; color:var(--secondary); font-weight:400 }
+.jsset .people .link { display:flex; align-items:center; gap:6px; font-size:calc(var(--base)*.875) }
+.jsset .people .link .icon { width:16px; height:16px }
+.jsset .people .section > small { padding:0 10px 8px }
+.jsset .people .invite-link { margin-top:4px; padding-inline:10px }
+.jsset .who {
+    display:flex; align-items:center; gap:12px; width:100%; min-height:54px; padding:8px 10px; border:0; background:none;
+    text-align:start; font-weight:400; scroll-margin-block:8px;
+}
+.jsset .who .grow { flex:1 1 0 }
+.jsset .who-name { display:block; font-weight:500; overflow-wrap:anywhere }
+.jsset .who[aria-current=true] { background:var(--selected) }
+.jsset .who[aria-current=true] .who-name { color:var(--accent); font-weight:600 }
+.jsset .who:focus-visible { outline-offset:-3px }
+.jsset :is(.face,.pair) { position:relative; display:grid; place-items:center; flex:none; width:36px; height:36px }
+.jsset .face { border-radius:50%; background:var(--line); font-weight:600; object-fit:cover }
+.jsset .face .icon { width:18px; height:18px }
+.jsset .face.group { background:none }
+.jsset .face.group .icon { width:26px; height:26px }
+.jsset .pair .face { position:absolute; width:26px; height:26px; font-size:.75rem; inset-inline-start:0; top:1px }
+.jsset .pair .face:last-child { top:auto; bottom:1px; inset-inline:auto 0; box-shadow:0 0 0 2px var(--canvas) }
+.jsset .directory.many { max-height:max(18rem,calc(100dvh - 450px)); overflow:auto; overscroll-behavior:contain }
+.jsset .nobody { padding:12px 10px; color:var(--secondary) }
+.jsset :is(.nobody,.free,.edit,.panel)>.link { margin-inline-start:-8px }
+.jsset .finder { position:relative; display:flex; align-items:center }
+.jsset .finder > .icon { position:absolute; inset-inline-start:14px; color:var(--secondary); pointer-events:none }
+.jsset .finder input { appearance:none; padding-inline:44px }
+.jsset .finder input::-webkit-search-cancel-button { appearance:none }
+.jsset .clear { display:grid; place-items:center; width:44px; padding:0; border:0; color:var(--secondary) }
+.jsset .finder .clear { position:absolute; inset-inline-end:0 }
+.jsset .people .finder { margin:2px 0 8px }
+
+/* Who is being edited, and where to look */
+.jsset .editor { container:editor / inline-size; max-width:46rem }
+.jsset .target { margin-bottom:20px }
+.jsset .target > :is(small,.notice) { margin-top:8px }
+.jsset .heading { flex-wrap:nowrap; gap:16px }
+.jsset .heading .grow { flex:1 1 0 }
+.jsset .target :is(h2,.pick) { font-size:min(calc(var(--base)*2),9cqi); font-weight:600; line-height:1.2; letter-spacing:-.01em; overflow-wrap:anywhere }
+.jsset .heading h2:focus { outline:none }
+.jsset .target .heading small { margin-top:3px }
+.jsset .target .heading > :is(.face,.pair) { width:64px; height:64px; font-size:1.6rem }
+.jsset .target .heading .group .icon { width:44px; height:44px }
+.jsset .target .heading .pair .face { width:46px; height:46px; font-size:1.2rem }
+.jsset .pick { display:none; align-items:center; gap:10px; border:0; background:none; padding:2px 8px; margin-inline-start:-8px; text-align:start }
+.jsset .pick::after {
+    content:""; flex:none; width:10px; height:10px; border:solid currentColor; border-width:0 2px 2px 0; transform:translateY(-3px) rotate(45deg);
+}
+.jsset .controls { flex:none; gap:12px }
+.jsset .controls label { flex-wrap:nowrap; color:var(--secondary) }
+.jsset .controls .dropdown { color:var(--ink); max-width:12rem }
+.jsset .switch { display:grid; grid-template-columns:1fr 1fr; margin-top:12px; border:1px solid var(--edge); border-radius:8px; overflow:hidden }
+.jsset .switch label { position:relative; justify-content:center; padding:8px; color:var(--secondary); text-align:center; cursor:pointer }
+.jsset .switch label + label { border-inline-start:1px solid var(--edge) }
+.jsset .switch input { position:absolute; inset:0; width:100%; height:100%; opacity:0 }
+.jsset .switch label:has(:checked) { background:var(--selected); color:var(--accent); font-weight:600 }
+.jsset .switch label:has(:focus-visible) { outline:3px solid var(--accent); outline-offset:-3px }
+.jsset .more { position:relative; flex:none }
+.jsset .actions {
+    position:absolute; inset-inline-end:0; top:calc(100% + 4px); z-index:4;
+    display:grid; width:min(18rem,95cqi); max-height:50dvh; overflow:auto;
+    background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); padding:8px; box-shadow:0 8px 32px #0006;
+}
+.jsset .actions .last { border-top:var(--divider); border-radius:0 0 8px 8px; margin-top:4px }
+.jsset .actions button { text-align:start; padding-inline:12px; font-weight:400 }
+.jsset .actions button:focus-visible { outline-offset:-3px }
+.jsset .editor > .panel { margin:8px 0 0 }
+.jsset .service,.jsset .fields { display:grid; gap:12px; max-width:40rem }
+.jsset :is(.service,.fields) label:not(:has(input[type=checkbox])) { display:grid; grid-template-columns:minmax(0,1fr); gap:4px }
+
+/* What the admin has set is the one raised block on the page. Everything else is a quiet list. */
+.jsset .settings { display:grid; gap:28px; margin-top:16px }
+.jsset .settings > * { margin:0 }
+.jsset .managed { background:var(--paper); border-radius:var(--radius); padding:20px 0 8px }
+.jsset .managed > :is(h3,p) { padding-inline:20px }
+.jsset .managed > h3 { margin-bottom:8px }
+.jsset .managed > .setting + h3 { margin-top:28px }
+.jsset .managed > .link { margin-inline-start:12px }
+.jsset .managed > p { padding-bottom:12px; color:var(--secondary) }
+.jsset .free { padding-inline:20px }
+.jsset .free > small { margin:2px 0 8px }
+.jsset .free > h4 { margin:24px 0 4px; color:var(--secondary) }
+.jsset .free > .setting { margin-inline:-20px }
+.jsset .setting { position:relative }
+.jsset .setting + .setting::before,.jsset .setting + .notice::before {
+    content:""; position:absolute; inset:0 20px auto; border-top:var(--divider);
+}
+.jsset .open,.jsset .preview .setting {
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,auto) 10px; grid-template-rows:auto 1fr; column-gap:12px; align-items:center;
+    width:100%; min-height:52px; padding:10px 20px; text-align:start; font-weight:400; border-radius:0;
+}
+.jsset button.open { border:0; background:none }
+.jsset .open::after {
+    content:""; grid-area:1/3/span 2; width:8px; height:8px; border:solid var(--secondary); border-width:0 2px 2px 0;
+    transform:translateY(-2px) rotate(45deg);
+}
+.jsset .open[aria-expanded=true]::after { transform:translateY(2px) rotate(225deg) }
+.jsset .name { grid-area:1/1 }
+.jsset :is(.open,.preview .setting):not(:has(.state,.different)) .name { grid-row:1/span 2 }
+.jsset .value { grid-area:1/2/span 2; text-align:end; color:var(--secondary); max-width:14em }
+.jsset .preview .setting { grid-template-columns:minmax(0,1fr) minmax(0,auto) }
+.jsset .decision { grid-area:2/1; align-self:start; font-size:calc(var(--base)*.875); color:var(--secondary) }
+.jsset .decision:empty { display:none }
+.jsset .decision { display:flex; flex-wrap:wrap; gap:0 16px }
+.jsset .setting:is([data-mode=default],[data-mode=enforced]) .name { font-weight:600 }
+.jsset .setting:is([data-mode=default],[data-mode=enforced]) .value { color:var(--ink); font-weight:600 }
+.jsset .setting[data-locked] .state { position:relative; padding-inline-start:20px; color:var(--accent); font-weight:600 }
+.jsset .setting[data-locked] .state::before,.jsset .setting[data-locked] .state::after {
+    content:""; position:absolute; border:2px solid currentColor; border-radius:2px; box-sizing:border-box;
+    width:12px; height:9px; inset-inline-start:0; top:calc(.75em - 1px); background:currentColor;
+}
+.jsset .setting[data-locked] .state::after {
+    width:8px; height:7px; inset-inline-start:2px; top:calc(.75em - 6px);
+    border-bottom:0; border-radius:5px 5px 0 0; background:none;
+}
+
+/* The open row */
+.jsset .edit { display:grid; gap:16px; padding:0 20px 24px; justify-items:start }
+.jsset .edit > :not(.link) { margin:0 }
+.jsset .edit > p { color:var(--secondary) }
+.jsset .rules { display:grid; gap:4px; width:100% }
+.jsset .rules label { flex-wrap:nowrap; align-items:flex-start; gap:12px; padding:8px 12px; margin-inline:-12px; border-radius:8px; max-width:none; cursor:pointer }
+.jsset .rules label:has(:checked) { background:var(--selected) }
+.jsset .rules label:has(:checked) > span { font-weight:600 }
+.jsset .rules small { font-weight:400 }
+.jsset .set-value { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; width:100% }
+.jsset .set-value .dropdown { flex:1 1 12rem; max-width:20rem }
+.jsset .switcher { display:flex; border:1px solid var(--edge); border-radius:8px; overflow:hidden }
+.jsset .switcher label { position:relative; justify-content:center; min-width:72px; padding:8px 20px; cursor:pointer }
+.jsset .switcher input { position:absolute; inset:0; width:100%; height:100%; opacity:0 }
+.jsset .switcher label:has(:checked) { background:var(--accent); color:var(--on-accent); font-weight:600 }
+.jsset .switcher label:has(:focus-visible) { outline-offset:-5px; outline-color:currentColor }
+/* Someone keeps their own setting, so this one does not reach them. */
+.jsset .keepers { width:100%; border-top:var(--divider); padding-top:16px }
+.jsset .keepers button { margin-top:12px }
+.jsset .stuck { width:100%; border-top:var(--divider); padding-top:16px }
+.jsset .stuck .line { border:0; padding-block:4px }
+.jsset .access { padding-block:6px }
+.jsset .show { justify-self:start; margin-inline-start:20px }
+.jsset .new-users { padding:0 20px }
+.jsset .settings > .panel { border:0; padding:0 20px }
+.jsset .dropdown::after {
+    content:""; margin-inline-start:auto; flex:none; width:8px; height:8px;
+    border:solid currentColor; border-width:0 2px 2px 0; transform:translateY(-2px) rotate(45deg);
+}
+.jsset .preview { margin-inline:-20px }
+.jsset .preview > h3 { margin:24px 20px 4px }
+
+/* Reports, comparison and setup */
+.jsset :is(.devices,.silent) { margin-top:24px }
+.jsset .devices h3 { margin-bottom:8px }
+.jsset .devices p { display:flex; gap:8px; margin-top:8px }
+.jsset .devices p::before { content:"⚠︎"; color:var(--warning); flex:none }
+.jsset :is(.device-heading,.device-row) {
+    display:grid; grid-template-columns:1.2fr 1fr 1fr 1fr; gap:16px; align-items:center;
+}
+.jsset .device-heading { margin-top:24px; padding-bottom:8px; border-bottom:var(--divider) }
+.jsset .device-heading + .devices { margin-top:12px }
+.jsset .device-row { border-top:var(--divider); padding:12px 0 }
+.jsset .time { font-size:calc(var(--base)*.875); color:var(--secondary) }
+.jsset .tag { display:none }
+.jsset .presets { max-width:calc(72ch + 6rem); margin-block:20px }
+.jsset .presets h3 { margin-bottom:4px }
+.jsset .presets .line { padding-block:16px }
+.jsset .presets details .line { padding-block:8px }
+/* Tick people */
+.jsset .sheet-body label:has(input[type=text],select) { display:grid; grid-template-columns:minmax(0,1fr); gap:4px }
+.jsset .choices label { flex-wrap:nowrap; align-items:flex-start; padding:10px 0; border-top:var(--divider) }
+.jsset .choices label:first-child { border:0 }
+.jsset .sheet-body > :is(h3,small,.choices,.dropdown) { margin-top:16px }
+.jsset .lock > h2 { margin-bottom:8px }
+.jsset .now { color:var(--accent) }
+
+.jsset .invite { align-items:flex-start; gap:24px }
+.jsset .invite p { margin-bottom:12px }
+.jsset canvas { max-width:100%; height:auto }
+.jsset .theirs { max-width:45rem }
+.jsset .change { padding-block:16px; border-bottom:var(--divider) }
+.jsset .change:first-child { padding-top:0 }
+.jsset .subject { display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline }
+.jsset [role=status] > h2 + p { margin:4px 0 8px }
+.jsset .compare { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:12px; max-width:36rem; margin-top:12px }
+.jsset .compare > div { padding:12px 16px 16px; border:1px solid var(--line); border-radius:var(--radius) }
+.jsset .compare button { margin-top:12px }
+.jsset .changes p { margin-bottom:8px }
+
+/* The title scrolls with the body to leave room in landscape and at high zoom. */
+.jsset dialog {
+    color:var(--ink); background:var(--paper); font:inherit; overflow-wrap:break-word;
+    width:min(44rem,94vw); max-width:100vw; max-height:88dvh; margin:auto;
+    padding:0; border:1px solid var(--edge); border-radius:var(--radius);
+    container:sheet / inline-size;
+}
+.jsset dialog[open] { display:flex; flex-direction:column; overflow:hidden }
+.jsset dialog::backdrop { background:#000a }
+.jsset .sheet-body { flex:1 1 auto; overflow:auto; min-height:0; padding:24px; scroll-padding-block:8px; overscroll-behavior:contain }
+.jsset .sheet-body:focus { outline:none }
+.jsset .sheet-body :is(input,button,select,summary) { scroll-margin-block:8px }
+.jsset .footer {
+    flex:none; border-top:var(--divider); justify-content:flex-end; padding:12px 24px;
+    padding-bottom:calc(12px + env(safe-area-inset-bottom));
+}
+.jsset .exceptions h3 { margin:24px 0 8px }
+.jsset .exceptions .line { display:grid; grid-template-columns:1.2fr 1fr; align-items:center }
+.jsset .exceptions label { flex-wrap:nowrap }
+.jsset .exception-value { text-align:end }
+@media (min-width:651px) {
+    .jsset dialog.small { width:min(30rem,94vw) }
+    .jsset dialog.picker { width:min(26rem,94vw) }
+}
+@media (max-width:650px),(max-height:480px) {
+    .jsset dialog {
+        width:100vw; height:100dvh; max-height:100dvh; border:0; border-radius:0;
+        padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+    }
+    /* A single question stays a card. */
+    .jsset dialog.small { width:calc(100vw - 32px); height:fit-content; padding:0; border:1px solid var(--edge); border-radius:var(--radius) }
+    .jsset dialog.small .footer { padding-bottom:12px }
+    .jsset .sheet-body { padding:16px }
+    .jsset .footer { padding:8px 16px calc(8px + env(safe-area-inset-bottom)) }
+}
+@container sheet (max-width:20rem) {
+    .jsset .exceptions .line { grid-template-columns:1fr; gap:0 }
+    .jsset .exception-value { padding-inline-start:28px; text-align:start }
+    .jsset .footer { flex-wrap:nowrap; padding-inline:8px }
+    .jsset .footer button { padding-inline:4px }
+}
+@container settings (max-width:50rem) {
+    .jsset .layout { display:block }
+    .jsset .desktop { display:none }
+    .jsset .editor { max-width:56rem }
+    .jsset .target .heading h2 { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+    .jsset .pick { display:flex }
+    .jsset .pick + small { margin-top:0 }
+    .jsset .ghost.person { margin-block:14px 15px }
+}
+@container settings (max-width:40rem) {
+    .jsset .device-row { grid-template-columns:1fr 1fr; gap:4px 12px; align-items:start }
+    .jsset .device-heading { display:none }
+    .jsset .device-row .time { grid-row:2; grid-column:1 }
+    .jsset .device-row .sign-in { grid-row:2; grid-column:2; font-size:calc(var(--base)*.875); color:var(--secondary) }
+    .jsset .tag { display:inline }
+    .jsset .tabs { justify-content:space-between; gap:4px; margin-bottom:16px }
+    .jsset .tabs button { padding-inline:4px }
+    .jsset .tabs button:first-child { margin-inline-start:-4px }
+    .jsset .bar { padding:12px 0 calc(12px + env(safe-area-inset-bottom)) }
+    .jsset .bar:not([data-saved]) .grow { flex:1 0 100% }
+    .jsset .bar .change .grow,.jsset .bar[data-saved] .grow { flex:1 1 0 }
+    .jsset .bar:not([data-saved]) > button { flex:1 1 0 }
+}
+@media (max-width:899px) {
+    /* Match the content gutter without changing the sticky bar's flow height. */
+    #jellySeePage .content-primary { padding-inline:16px }
+    .jsset .bar { margin-inline:-16px; padding-inline:16px }
+}
+@container settings (max-width:18rem) {
+    .jsset .device-row { display:block }
+    .jsset .device-row .state { margin-top:8px }
+}
+@container editor (max-width:42rem) {
+    /* On a phone the raised block meets the page gutter, so every name shares one left edge. */
+    .jsset .managed { margin-inline:-16px; border-radius:0 }
+    .jsset .managed > :is(h3,p) { padding-inline:16px }
+    .jsset .managed > .link { margin-inline-start:8px }
+    .jsset .loading .target + .field { margin-top:51px }
+    .jsset .heading { flex-wrap:wrap; gap:12px }
+    .jsset .target .heading > :is(.face,.pair) { width:44px; height:44px; font-size:1.2rem; align-self:flex-start }
+    .jsset .target .heading .group .icon { width:32px; height:32px }
+    .jsset .target .heading .pair .face { width:32px; height:32px; font-size:.875rem }
+    .jsset .controls { flex:1 0 100%; justify-content:space-between }
+    .jsset .controls label { flex:1 }
+    .jsset .controls .dropdown { flex:1; max-width:none }
+    .jsset .controls .more { margin-inline-start:auto }
+    .jsset .controls:has(> .more:only-child) { flex:none; align-self:flex-start }
+    .jsset .free,.jsset .settings > .panel,.jsset .new-users { padding-inline:0 }
+    .jsset .free > .setting,.jsset .preview { margin-inline:-16px }
+    .jsset .open,.jsset .preview .setting { padding-inline:16px }
+    .jsset .edit { padding-inline:16px }
+    .jsset .setting + .setting::before { inset-inline:16px }
+    .jsset .show { justify-self:stretch; margin:0 }
+    .jsset .preview > h3 { margin-inline:16px }
+    .jsset .value { max-width:9.5em }
+}
+/* Beside the people list the block keeps its corners. */
+@container settings (min-width:50.01rem) { .jsset .managed { border-radius:var(--radius) } }
+@container editor (max-width:17rem) {
+    .jsset .open { grid-template-columns:minmax(0,1fr) 10px }
+    .jsset .value { grid-area:3/1; text-align:start; max-width:none }
+    .jsset .open::after { grid-area:1/2 }
+}
+@media (max-height:480px) {
+    .jsset .bar { padding-top:4px; padding-bottom:calc(4px + env(safe-area-inset-bottom)) }
+}
+@media (forced-colors:active) {
+    .jsset { --accent:Highlight; --line:CanvasText; --edge:ButtonText }
+    .jsset :is([aria-current=true],.primary) { outline:2px solid Highlight; outline-offset:-3px }
+    .jsset input[type=radio] { appearance:auto }
+    .jsset .managed { border:1px solid CanvasText }
+    .jsset .ghost { background:GrayText; forced-color-adjust:none }
+    .jsset .face { background:Canvas; color:CanvasText; border:1px solid CanvasText; forced-color-adjust:none }
+    .jsset :is(.switcher,.switch) label:has(:checked) { background:Highlight; color:HighlightText; forced-color-adjust:none }
+    .jsset :focus-visible { outline:3px solid Highlight; outline-offset:2px }
+}

@@ -1,0 +1,1 @@
+{"_actor":"Admin","_savedAt":"2026-12-25T11:18:47.0618310Z","everyone":{"services":{},"settings":{}},"format":1,"people":{"11111111111111111111111111111111":{"overrides":{"settings":{}},"profileId":"kids"}},"profiles":[{"id":"kids","name":"Kids","settings":{"home.hideSpoilers":{"mode":"enforced","value":true}}}],"released":false}
