@@ -9,6 +9,22 @@
         "imageUrl": "https://raw.githubusercontent.com/HarshLabs/jellyfin-plugin-jellysee-settings/main/assets/icon.png",
         "versions": [
             {
+                "version": "1.0.1.1",
+                "changelog": "JellySee Settings 1.0.1: put the rows of Home Layout and Discover Layout in order by dragging them, with a mouse or a finger, or with the arrow keys. A row you hide stays where it is until you are done. Restart Jellyfin after the update. Your settings are kept.",
+                "targetAbi": "12.0.0.0",
+                "sourceUrl": "https://github.com/HarshLabs/jellyfin-plugin-jellysee-settings/releases/download/v1.0.1.0/jellysee-settings_1.0.1.0_jf12.zip",
+                "checksum": "35381b1665e37030a4e1e3aebe82ad1e",
+                "timestamp": "2026-12-28T04:21:40Z"
+            },
+            {
+                "version": "1.0.1.0",
+                "changelog": "JellySee Settings 1.0.1: put the rows of Home Layout and Discover Layout in order by dragging them, with a mouse or a finger, or with the arrow keys. A row you hide stays where it is until you are done. Restart Jellyfin after the update. Your settings are kept.",
+                "targetAbi": "10.11.9.0",
+                "sourceUrl": "https://github.com/HarshLabs/jellyfin-plugin-jellysee-settings/releases/download/v1.0.1.0/jellysee-settings_1.0.1.0_jf10.11.zip",
+                "checksum": "9284b2853b598aeffdc9df1f929fa0ad",
+                "timestamp": "2026-12-28T04:21:40Z"
+            },
+            {
                 "version": "1.0.0.1",
                 "changelog": "JellySee Settings 1.0.0: set up the JellySee app for everyone on your Jellyfin server. Choose a default or a lock for each setting, for everyone, for a profile or for one person, and turn Seerr on or off. Open apps get a change within seconds, and uninstalling the plugin frees every device. Needs JellySee 4.4 or later and Jellyfin 10.11.9 or later, or Jellyfin 12.",
                 "targetAbi": "12.0.0.0",
