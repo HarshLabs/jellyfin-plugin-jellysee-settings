@@ -483,6 +483,7 @@ html:is([data-theme="light"],[data-theme="appletv"]) .jsset {
     .jsset :is([aria-current=true],.primary) { outline:2px solid Highlight; outline-offset:-3px }
     .jsset input[type=radio] { appearance:auto }
     .jsset .managed { border:1px solid CanvasText }
+    .jsset .order [data-held] { outline:2px solid Highlight; outline-offset:-2px }
     .jsset .ghost { background:GrayText; forced-color-adjust:none }
     .jsset .face { background:Canvas; color:CanvasText; border:1px solid CanvasText; forced-color-adjust:none }
     .jsset :is(.switcher,.switch) label:has(:checked) { background:Highlight; color:HighlightText; forced-color-adjust:none }

@@ -48,8 +48,11 @@ export function create({t,dom:{el,box,btn,check,icon},words:{fmt}}) {
             status.textContent=fmt(t.position,names.get(key)??key,to+1,keys.length);
         }
         function place(key,to) {
+            const focused=document.activeElement;
             keys.splice(to,0,...keys.splice(keys.indexOf(key),1));
             list.replaceChildren(...keys.map(k=>rows.get(k)));
+            // Taking the rows out for a moment takes the focus away.
+            if(list.contains(focused))focused.focus({preventScroll:true});
             for(const item of rows.values())item.edges();
         }
         // Change the list, then let every row glide from where it was seen to where it belongs.
@@ -72,8 +75,13 @@ export function create({t,dom:{el,box,btn,check,icon},words:{fmt}}) {
             const stop=new AbortController(),listen=(type,run)=>document.addEventListener(type,run,{signal:stop.signal,capture:true});
             drag={item,key:keys.find(k=>rows.get(k)===item),from:e.clientY,y:e.clientY,stop};
             const mine=run=>x=>{if(x.pointerId===e.pointerId)run(x);};
-            listen('pointermove',mine(x=>{drag.y=x.clientY;if(!drag.tops&&Math.abs(drag.y-drag.from)>slack)lift(e.pointerId);if(drag.tops)follow();}));
-            listen('pointerup',mine(()=>drop(true)));
+            listen('pointermove',mine(x=>{
+                // The release can get lost, in a context menu or another app.
+                if(!x.buttons){drop(false);return;}
+                drag.y=x.clientY;
+                if(!drag.tops&&Math.abs(drag.y-drag.from)>slack)lift(e.pointerId);
+            }));
+            listen('pointerup',mine(x=>{drag.y=x.clientY;drop(true);}));
             listen('pointercancel',mine(()=>drop(false)));
             // Escape puts the row back. It must not close the dialog too.
             listen('keydown',x=>{if(x.key==='Escape'&&drag.tops){x.preventDefault();x.stopPropagation();drop(false);}});
@@ -85,7 +93,7 @@ export function create({t,dom:{el,box,btn,check,icon},words:{fmt}}) {
             for(const other of rows.values())other.opened(false);
             list.setPointerCapture(pointer);
             list.dataset.dragging='';drag.item.dataset.held='';
-            requestAnimationFrame(scroll);
+            frame();
         }
         // Everything follows from how far the row has travelled. Nothing depends on earlier moves.
         function follow() {
@@ -99,14 +107,17 @@ export function create({t,dom:{el,box,btn,check,icon},words:{fmt}}) {
                 if(i!==at)rows.get(k).style.transform=i<at&&i>=drag.to?`translateY(${heights[at]}px)`:i>at&&i<=drag.to?`translateY(${-heights[at]}px)`:'';
             });
         }
-        function scroll() {
+        // Once per frame, so the row also stays with the pointer when the list scrolls under it.
+        function frame() {
             if(!drag?.tops)return;
             const {top,bottom}=drag.scroller.getBoundingClientRect();
             const speed=drag.y<top+edge?drag.y-top-edge:drag.y>bottom-edge?drag.y-bottom+edge:0;
-            if(speed){drag.scroller.scrollTop+=Math.max(-edge,Math.min(edge,speed))/5;follow();}
-            requestAnimationFrame(scroll);
+            if(speed)drag.scroller.scrollTop+=Math.max(-edge,Math.min(edge,speed))/5;
+            follow();
+            requestAnimationFrame(frame);
         }
         function drop(keep) {
+            if(drag.tops)follow();
             const {tops,to,at,key,item,stop}=drag;
             stop.abort();
             drag=null;
