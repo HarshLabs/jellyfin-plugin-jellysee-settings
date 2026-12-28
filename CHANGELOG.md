@@ -1,5 +1,9 @@
 # Changes
 
+## 1.0.1
+
+- Home Layout and Discover Layout: drag rows into order with a mouse or a finger, or use the arrow keys. A hidden row stays where it is until you are done.
+
 ## 1.0.0
 
 First release, for Jellyfin 10.11.9 and later and Jellyfin 12. Needs JellySee 4.4 or later.

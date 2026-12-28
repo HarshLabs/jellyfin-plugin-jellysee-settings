@@ -104,6 +104,7 @@ function choose(root,label,value){
     const field=root.querySelectorAll('select').find(n=>n.attrs['aria-label']===label);
     assert.ok(field,label);field.value=value;field.onchange();
 }
+const fmtRows=label=>t.editRowsFor.replace('{0}',label);
 test('person header, one opening row, native rule selection, a bar in words and the lock page',async()=>{
     const root=await mount();
     assert.deepEqual(root.querySelector('.tabs').children.map(n=>n.textContent),['People','Devices','Plugin']);
@@ -884,4 +885,32 @@ test('hidden Seerr settings show only when asked for, and Show all does not coun
     assert.ok(root.button(t.showAnyway));
     await root.button(t.showAnyway).click();
     assert.equal(root.querySelectorAll('button').find(b=>b.text===t.showAnyway),undefined);
+});
+test('rows are put in order and hidden in place, and only the shown ones are kept',async()=>{
+    const root=await mount();
+    await person(root,'Mia');
+    await pick(root,'Home Layout','enforced');
+    const edit=async()=>{await root.querySelectorAll('button').find(b=>b.attrs['aria-label']===fmtRows('Home Layout')).click();return root.querySelector('dialog');};
+    const names=d=>d.querySelectorAll('li').map(n=>n.querySelector('label').textContent.trim());
+    let d=await edit();
+    const before=names(d),row=name=>d.querySelectorAll('li').find(n=>n.querySelector('label').textContent.trim()===name);
+    const grip=name=>row(name).querySelector('.grip'),key=(name,k)=>grip(name).onkeydown({key:k,preventDefault(){}});
+    // The arrows belong to one row at a time.
+    assert.equal(d.querySelectorAll('.steps').filter(n=>!n.hidden).length,0);
+    await grip(before[1]).click();await grip(before[2]).click();
+    assert.equal(d.querySelectorAll('.steps').filter(n=>!n.hidden).length,1);
+    await row(before[2]).querySelector('.steps').querySelectorAll('button')[0].click();
+    key(before[3],'Home');key(before[0],'End');key(before[0],'ArrowDown');
+    const after=[before[3],before[2],before[1],...before.slice(4),before[0]];
+    assert.deepEqual(names(d),after);
+    assert.equal(d.querySelector('.unseen').textContent,`${before[0]}, ${before.length} of ${before.length}`);
+    assert.equal(row(after[0]).querySelector('.steps').querySelectorAll('button')[0].disabled,true);
+    // Hiding a row leaves it where it is.
+    const box=row(after[1]).querySelector('input');
+    box.checked=false;box.onchange();
+    assert.deepEqual(names(d),after);
+    await d.button(t.done).click();
+    const label=v=>catalogue.settings.find(s=>s.id==='home.layout').cases.find(c=>c.value===v).label;
+    await root.button(t.save).click();
+    assert.deepEqual(root.saved.people['1'].overrides.settings['home.layout'].value.rows.map(label),after.filter((_,i)=>i!==1));
 });

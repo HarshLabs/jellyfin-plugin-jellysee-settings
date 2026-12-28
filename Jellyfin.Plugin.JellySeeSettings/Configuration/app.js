@@ -37,7 +37,8 @@ export function create(m,api,t,draw,client,parts) {
     const devices=parts.devices.create({m,api,t,page,arrived,fail,render,dom,words});
     const save=parts.save.create({m,api,t,page,uid,pending,dirty,watch,navigate,reset,fail,render,dom,words,devices});
     const conflict=parts.conflict.create({m,t,page,render,dom,words});
-    const editor=parts.editor.create({m,t,page,render,dom,words,save});
+    const order=parts.order.create({t,dom,words});
+    const editor=parts.editor.create({m,t,page,render,dom,words,save,order});
     const seerr=parts.seerr.create({m,t,page,watch,render,dom,words,devices,save,editor});
     const settings=parts.settings.create({m,t,page,render,dom,words,editor,seerr});
     const lock=parts.lock.create({m,t,page,navigate,dom,words,save});

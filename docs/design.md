@@ -29,6 +29,7 @@ A closed row is one button: name on the left, value on the right, state under th
 One row opens at a time, in place. It explains the setting, asks who decides with three described choices,
 and shows the value only when there is one to set. Changing it never moves the row or the page.
 Rows keep their section until saved, so nothing jumps while it is being edited.
+A list with an order is dragged, never moved one press per place. The handle also takes arrow keys and, when selected, shows up and down for its own row.
 
 ## Type
 

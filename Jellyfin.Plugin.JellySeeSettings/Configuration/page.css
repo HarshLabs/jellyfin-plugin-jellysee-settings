@@ -375,6 +375,22 @@ html:is([data-theme="light"],[data-theme="appletv"]) .jsset {
 .jsset .exceptions .line { display:grid; grid-template-columns:1.2fr 1fr; align-items:center }
 .jsset .exceptions label { flex-wrap:nowrap }
 .jsset .exception-value { text-align:end }
+/* Rows to drag into order. The row in the hand lies above the others, which make room for it. */
+.jsset .order { list-style:none; padding:0; margin:12px -12px 0; -webkit-user-select:none; user-select:none }
+.jsset .order li { display:flex; align-items:center; gap:4px; position:relative; padding:4px 4px 4px 12px; border-radius:8px; background:var(--paper) }
+.jsset .order li + li::before { content:""; position:absolute; inset:0 12px auto; border-top:var(--divider) }
+.jsset .order label { flex:1; flex-wrap:nowrap; gap:12px }
+.jsset .order .off label { color:var(--secondary) }
+.jsset .order .steps { display:flex }
+.jsset .order button { display:grid; place-items:center; flex:none; width:44px; padding:0; border:0; color:var(--secondary) }
+.jsset .order button:disabled { opacity:.4 }
+.jsset .order button.grip { cursor:grab; touch-action:none }
+.jsset .order[data-dragging],.jsset .order[data-dragging] * { cursor:grabbing }
+.jsset .order[data-dragging] li:not([data-held]) { transition:transform .18s ease }
+.jsset .order [data-held] { z-index:1; background:var(--hover); box-shadow:0 0 0 1px var(--edge),0 8px 24px #0008 }
+.jsset .order [data-held]::before,.jsset .order [data-held] + li::before { opacity:0 }
+@media (hover:hover) { .jsset .order:not([data-dragging]) li:hover { background:var(--hover) } }
+@media (prefers-reduced-motion:reduce) { .jsset .order[data-dragging] li:not([data-held]) { transition:none } }
 @media (min-width:651px) {
     .jsset dialog.small { width:min(30rem,94vw) }
     .jsset dialog.picker { width:min(26rem,94vw) }

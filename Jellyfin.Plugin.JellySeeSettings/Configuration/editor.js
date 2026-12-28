@@ -1,9 +1,9 @@
 // One row that opens: its head, the rule and the value inside.
 export function create({
     m,t,page,render,
-    dom:{el,box,span,line,small,note,btn,go,input,check,select,radios,dropdown,picker,dialog},
+    dom:{el,box,span,small,note,btn,go,input,select,radios,dropdown,picker,dialog},
     words:{fmt,name,display,listNames,shortList,describe,widerName,same,theirs},
-    save:{refreshBar}
+    save:{refreshBar},order:{orderList}
 }) {
     function rowHead({id,label,value,state,different}) {
         const head=btn('',b=>toggle(id,b),'open');
@@ -87,29 +87,8 @@ export function create({
         if(s.type==='bool')return radios('switcher',s.label,[['true',t.on],['false',t.off]],String(entry.value),v=>change(v==='true'));
         if(s.type==='object'&&s.cases?.length) {
             const button=btn(t.order,()=>{
-                const rows=[...(entry.value?.rows??[])];
-                const list=box('');
-                function drawList(focusKey,moved=false) {
-                    const keys=[...rows,...s.cases.map(c=>c.value).filter(v=>!rows.includes(v))];
-                    list.replaceChildren(...keys.map((key,i)=>{
-                        const current=rows.includes(key);
-                        const label=s.cases.find(c=>c.value===key)?.label??key;
-                        const item=line(check(label,current,b=>{
-                            if(b)rows.push(key);else rows.splice(i,1);
-                            drawList(key);
-                        }));
-                        if(current&&i>0) {
-                            const up=btn(t.up,()=>{rows.splice(i-1,0,...rows.splice(i,1));drawList(key,true);});
-                            up.setAttribute('aria-label',t.up+', '+label);
-                            item.append(up);
-                        }
-                        return item;
-                    }));
-                    const active=list.children[keys.indexOf(focusKey)];
-                    if(active)(active.querySelector(moved?'button':'input')??active.querySelector('input')).focus();
-                }
-                drawList();
-                const d=dialog(s.label,list,go(t.use,()=>{d.close();change({v:1,rows});}));
+                const {list,value}=orderList(s.label,s.cases,entry.value?.rows??[]);
+                const d=dialog(s.label,el('p',t.orderHelp),list,go(t.done,()=>{d.close();change({v:1,rows:value()});}));
             },'link');
             button.setAttribute('aria-label',fmt(t.editRowsFor,s.label));
             return button;

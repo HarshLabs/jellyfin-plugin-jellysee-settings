@@ -1,5 +1,5 @@
 // What app.js is put together from. Each file has one create(), called with what it uses.
-export const parts=['dom','words','devices','save','conflict','editor','seerr','settings','lock','sheets','people','preview','plugin','setup'];
+export const parts=['dom','words','devices','save','conflict','order','editor','seerr','settings','lock','sheets','people','preview','plugin','setup'];
 let app, owner, version, generation = 0;
 export default function Settings(view) {
     const root = view.querySelector('.jsset');

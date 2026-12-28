@@ -67,7 +67,7 @@ export function create({t,page,fail}) {
         return d;
     }
     const shapes={people:'M9 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7ZM2 20v-1c0-6 14-6 14 0v1M16 5a3.5 3.5 0 0 1 0 6.5M18 15q4 1 4 5',
-        search:'M10.5 3.5a7 7 0 1 1 0 14 7 7 0 0 1 0-14Zm5.5 12.5 5 5',close:'m6 6 12 12M6 18 18 6',tick:'m4 12 5 5L20 6',plus:'M12 4v16M4 12h16',
+        search:'M10.5 3.5a7 7 0 1 1 0 14 7 7 0 0 1 0-14Zm5.5 12.5 5 5',close:'m6 6 12 12M6 18 18 6',tick:'m4 12 5 5L20 6',up:'m6 15 6-6 6 6',down:'m6 9 6 6 6-6',grip:'M4 8h16M4 12h16M4 16h16',plus:'M12 4v16M4 12h16',
         lock:'M6 11h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2ZM8 11V7a4 4 0 0 1 8 0v4'};
     function icon(name) {
         const make=tag=>document.createElementNS('http://www.w3.org/2000/svg',tag),svg=make('svg'),path=make('path');

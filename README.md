@@ -29,7 +29,7 @@ Start empty or choose a template.
 ![One person's settings](docs/screens/person.png)
 
 - **People** starts with Everyone. Pick a person or profile from the list, or from the heading on a narrow screen. The first block lists what is already set, locks first: **Only for** that person, then their profile, then **Same for everyone**. The settings people choose themselves follow. Under the search, **Jellyfin** and **Seerr** switch between the two groups of settings. **Find a setting** searches both, and **Show all** lists every setting by category.
-- Tap a setting to open it. Choose **Their choice**, **Default** or **Locked**, then the value. **Same as Everyone** or **Same as** a profile follows that rule and shows what it is right now. For Home Layout, choose **Edit rows**. **Apply this default again** appears where it can be used.
+- Tap a setting to open it. Choose **Their choice**, **Default** or **Locked**, then the value. **Same as Everyone** or **Same as** a profile follows that rule and shows what it is right now. For Home Layout and Discover Layout, choose **Edit rows**, drag the rows into order and uncheck the ones to hide. **Apply this default again** appears where it can be used.
 - The bar at the bottom says what will change and for whom. Press **Save** once. It then shows when open devices have the change, and offers **Undo**.
 - The narrowest rule wins: a person, then their profile, then Everyone. When a change for Everyone does not reach someone, the setting names that person and offers **Use this for** them **too**, which removes their own rule.
 - Open **More** for copying, lock exceptions, Jellyfin permissions, Preview and to stop managing a person. **Invite someone** is under the people list. Backup is in **Plugin**.
