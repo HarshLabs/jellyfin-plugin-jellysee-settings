@@ -84,7 +84,7 @@ async function seerrSide(root){
     field.checked=true;field.onchange();
 }
 const bar=root=>root.querySelector('.bar')?.text;
-const settingRow=(root,label)=>root.querySelectorAll('.setting').find(n=>n.querySelector('.name').textContent===label);
+const settingRow=(root,label)=>root.querySelectorAll('.setting').find(n=>n.querySelector('.name').firstChild===label);
 // Open a row the way a person does, then return its current node (a redraw replaces it).
 async function open(root,label){
     const row=settingRow(root,label);
@@ -265,6 +265,19 @@ test('every manageable setting has a keyboard selection and its category',async(
         }
         assert.doesNotMatch(settings.textContent,/undefined|\[object Object\]/);
     }
+});
+test('a closed row marks a setting that only some devices have, and the rows follow the app',async()=>{
+    const root=await mount();
+    await person(root,'Kids');
+    const listed=catalogue.settings.filter(s=>s.class!=='notManageable'&&model.side(s)==='jellyfin');
+    await root.button('Show all '+listed.length+' settings').click();
+    const mark=label=>settingRow(root,label).querySelector('.open').querySelector('.only')?.title;
+    assert.equal(mark('Swipe to Seek'),t.tvOnly);
+    assert.equal(mark('Cellular Streaming Limit'),t.mobileOnly);
+    assert.equal(mark('Theme Music'),undefined);
+    const shown=root.querySelector('.free').querySelectorAll('.setting').map(n=>n.dataset.id);
+    assert.deepEqual(shown,model.inAppOrder(listed).map(s=>s.id).filter(id=>shown.includes(id)));
+    assert.ok(shown.indexOf('playback.skipIntroCredits')<shown.indexOf('playback.skipGraceSeconds'));
 });
 test('More closes on Escape and outside click, returns focus and cleans up on hide',async()=>{
     const root=await mount();

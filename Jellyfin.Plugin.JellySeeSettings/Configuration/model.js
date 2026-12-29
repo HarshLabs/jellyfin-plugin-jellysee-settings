@@ -253,8 +253,40 @@ export function applyAll(doc,users,ref,id,items) {
 // Parents generally want to check spoilers, autoplay and data use first.
 const priorities=['home.hideSpoilers','playback.autoPlayNext','playback.quality.wifi','playback.subtitleMode','downloads.quality','home.heroTrailers'];
 const rank=s=>priorities.includes(s.id)?priorities.indexOf(s.id):priorities.length;
+// The order of JellySee's own Settings, page by page. Where Apple TV and iPhone differ, rows both have follow
+// Apple TV, and a row only one has sits by its neighbours there. A setting missing here goes after its category.
+const appOrder=Object.entries({
+    playback:['playback.externalPlayer','playback.onDevice','playback.engineStruggle','playback.skipIntroCredits','playback.skipGraceSeconds','playback.autoPlayNext','playback.upNext','playback.cinemaMode','playback.swipeToScrub','playback.hdr','playback.remuxHDR','playback.openNowPlayingOnReturn','trailers.playInApp','playback.forceTranscode'],
+    audio:['playback.losslessSurroundAudio','playback.objectAudio','playback.audioLanguage','playback.defaultAudioTrack'],
+    subtitles:['playback.pictureSubtitleText','playback.autoSelectSubtitle','playback.subtitleLanguage','playback.subtitleMode','playback.prioritizeForcedSubtitle','subtitles.style'],
+    quality:['playback.quality.wifi','playback.quality.cellular'],
+    transcoding:['playback.transcode.preset','playback.transcode.videoCodec','playback.transcode.maxResolution','playback.transcode.maxBitrateMbps','playback.transcode.maxFramerate','playback.transcode.audioCodec','playback.transcode.maxAudioChannels','playback.transcode.maxAudioBitrateKbps','playback.burnInSubtitles'],
+    downloads:['downloads.musicQuality','downloads.quality','downloads.cellular','downloads.smart','downloads.smartAhead','downloads.liveActivity'],
+    music:['music.autoplay','music.crossfade','music.soundCheck','music.onlineLyrics'],
+    audiobooks:['audiobooks.defaultSpeed','audiobooks.skipBack','audiobooks.skipForward','audiobooks.smartRewind','audiobooks.sleepFade','audiobooks.autoplayNextInSeries'],
+    books:['books.reader'],
+    home:['home.layout','home.continueListening','home.discoveryFeed','home.heroCarousel','home.heroItemCount','home.heroTrailers','home.trailerSound','home.heroHidesDetails','home.heroDescriptions','home.themeMusic','home.hideSpoilers','home.mergedUpNext','home.recentlyAddedTVStyle'],
+    discover:['seerr.discover.layout','seerr.discover.hero','seerr.discover.heroTrailers','seerr.discover.trailerSound','seerr.discover.heroRequiresTrailer','seerr.discover.heroDescriptions','seerr.catalog.hideIncompleteMetadata'],
+    browsing:['browse.genreArtworkRating','browse.genreArtworkFromSeerr','browse.episodeFocusPreview','browse.scrollToTappedEpisode','browse.hideSyncPlayButton'],
+    requests:['seerr.requests.layout','seerr.request.hideRootFolder','seerr.request.hideTags','seerr.detail.recommendedToRequest'],
+    photos:['photos.slideshowTransition','photos.slideshowInterval','photos.slideshowShuffle','photos.autoplayVideos'],
+    notifications:['notifications.libraryUpdates','notifications.sound','seerr.notifications.requests'],
+    topShelf:['topShelf.mode','topShelf.style','topShelf.youTubeTrailers','topShelf.hideUser'],
+    privacy:['integrations.spotlight','privacy.hideServerAddress'],
+    appearance:['appearance.theme']
+});
+const categoryPlace=new Map(appOrder.map(([key],i)=>[key,i]));
+const place=new Map(appOrder.flatMap(([,ids])=>ids).map((id,i)=>[id,i]));
+export const inAppOrder=items=>[...items].sort((a,b)=>
+    (categoryPlace.get(a.category)??99)-(categoryPlace.get(b.category)??99)||(place.get(a.id)??999)-(place.get(b.id)??999));
+export const placed=id=>place.has(id);
+// A setting that only some devices have: 'tv' or 'mobile'. Nothing when every kind has it.
+export function onlyOn(s) {
+    const tv=s.appliesOn?.includes('tvos'),mobile=s.appliesOn?.some(k=>k!=='tvos');
+    return tv===mobile||!s.appliesOn?.length?'':tv?'tv':'mobile';
+}
 export function featured(items) {
-    return items.filter(s=>s.featured&&s.class!=='notManageable').sort((a,b)=>rank(a)-rank(b));
+    return items.filter(s=>s.featured&&s.class!=='notManageable');
 }
 // The page's two halves: everything about requests is on the Seerr side.
 export const side=s=>['discover','requests'].includes(s.category)||/seerr/i.test(s.id)?'seerr':'jellyfin';
@@ -272,7 +304,7 @@ export function filtered(items,query='',names={}) {
     return items.filter(s=>s.class!=='notManageable'&&[names[s.category]??s.category,s.label,s.help].join(' ').toLowerCase().includes(q));
 }
 export function freeChoices(items,doc,ref) {
-    return featured(items).filter(s=>effective(doc,ref,s).mode!=='enforced').slice(0,3).map(s=>s.label);
+    return featured(items).filter(s=>effective(doc,ref,s).mode!=='enforced').sort((a,b)=>rank(a)-rank(b)).slice(0,3).map(s=>s.label);
 }
 export const serviceFor=(doc,ref)=>layers(doc,ref).reverse().find(l=>l.services?.seerr)?.services.seerr;
 // Addresses typed before, for a layer that has none of its own yet.

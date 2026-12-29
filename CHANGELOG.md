@@ -1,5 +1,10 @@
 # Changes
 
+## 1.0.2
+
+- Settings come in the order of JellySee's own Settings.
+- A small icon beside a setting shows that only Apple TV, or only iPhone and iPad, has it.
+
 ## 1.0.1
 
 - Home Layout and Discover Layout: drag rows into order with a mouse or a finger, or use the arrow keys. A hidden row stays where it is until you are done.

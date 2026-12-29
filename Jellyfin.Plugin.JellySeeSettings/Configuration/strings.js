@@ -193,6 +193,8 @@ export default {
     app:'App default',
     unknown:'Unknown setting',
     availability:'Available on {0}.',
+    tvOnly:'Apple TV only',
+    mobileOnly:'iPhone and iPad only',
     since:'Requires JellySee {0} or later.',
     ios:'iPhone',
     ipados:'iPad',

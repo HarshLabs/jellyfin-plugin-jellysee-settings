@@ -11,6 +11,7 @@ If a change makes two things on the screen compete, remove one.
 2. The one raised block lists what is already set, locks first: "Only for Lily", then "From the Kids profile", then "Same for everyone".
    The heading says where a rule comes from, so a row only says Locked or Default. Never write "Locked by Everyone".
 3. "Lily chooses these" follows as a plain list of common settings. Show all opens the full catalogue by category.
+   Rows and categories keep the order of JellySee's own Settings everywhere on the page (`appOrder` in `model.js`). Give a new setting its place there.
 4. Rare controls stay out of the way: More, and the profile of new users (only when profiles exist).
 
 ## People and Seerr
@@ -26,6 +27,7 @@ which removes that person's own rule. The save bar repeats it. Never let an admi
 Hiding Seerr keeps its address, so showing it again is one step.
 
 A closed row is one button: name on the left, value on the right, state under the name. It holds no other control.
+A small television, or a phone with a tablet, after the name says that only those devices have the setting. No icon means every device.
 One row opens at a time, in place. It explains the setting, asks who decides with three described choices,
 and shows the value only when there is one to set. Changing it never moves the row or the page.
 Rows keep their section until saved, so nothing jumps while it is being edited.

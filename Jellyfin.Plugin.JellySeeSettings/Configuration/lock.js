@@ -1,7 +1,7 @@
 // The page that locks everything except what is ticked.
 export function create({
     m,t,page,navigate,
-    dom:{el,box,line,h,sub,small,btn,go,check},
+    dom:{el,box,line,h,sub,small,btn,go,check,deviceMark},
     words:{fmt,name,display},
     save:{alsoSaves,trySave}
 }) {
@@ -20,7 +20,9 @@ export function create({
                 const r=rows.find(r=>r.s===s);
                 const values=[...new Set(Object.values(s.appDefault??{}).map(v=>display(s,v)))];
                 if(values.length>1)values.splice(0,values.length,...Object.entries(s.appDefault).map(([key,v])=>(key==='ios'?t.mobileDevices:t[key])+' '+display(s,v)));
-                content.append(line(check(s.label,r.keep,b=>{r.keep=b;count();}),
+                const choice=check(s.label,r.keep,b=>{r.keep=b;count();}),mark=deviceMark(m.onlyOn(s));
+                if(mark)choice.lastChild.append(mark);
+                content.append(line(choice,
                     box('exception-value',m.source(page.doc,page.ref,s)?.settings[s.id]?.value!=null&&small(t.adminValue),
                         r.explicit?display(s,r.value):values.join(', ')||t.varies)));
             }

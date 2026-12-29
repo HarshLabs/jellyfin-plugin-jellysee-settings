@@ -36,7 +36,7 @@ export function create({
         const state=moved?fmt(effective.mode==='default'?t.defaultFor:t.lockedFor,from==='*'?t.everyoneInText:name(from)):t[effective.mode];
         const shown=effective.mode!=='user'||current;
         const kept=current&&page.ref[0]!=='u'?m.exceptions(page.doc,page.users,page.ref,s.id,page.items):[];
-        const result=rowHead({id:s.id,label:s.label,value:usesApp?(varied?t.varies:brief(s,defaults[0]?.[1])):brief(s,effective.value),state:shown&&state,
+        const result=rowHead({id:s.id,label:s.label,only:m.onlyOn(s),value:usesApp?(varied?t.varies:brief(s,defaults[0]?.[1])):brief(s,effective.value),state:shown&&state,
             different:kept.length?fmt(kept.length===1?t.differentOne:t.differentMany,kept.length===1?kept[0].Name:kept.length):''});
         result.dataset.mode=mode;
         if(effective.mode==='enforced')result.dataset.locked='true';
@@ -73,8 +73,8 @@ export function create({
         if(key!==page.placedKey){page.placedKey=key;page.placed=structuredClone(page.doc);}
         const has=(data,s)=>m.layers(data,page.ref).some(l=>l.settings[s.id]);
         const isSet=s=>!!origin(page.placed,s);
-        const rank=new Map(m.featured(page.items).map((s,i)=>[s,i]));
-        const order=s=>(rank.get(s)??99)/100+(m.effective(page.placed,page.ref,s).mode==='enforced'?0:1);
+        // Locks first. The sort keeps the order of the app within each.
+        const order=s=>m.effective(page.placed,page.ref,s).mode==='enforced'?0:1;
         function filterRows() {
             drawSides();
             const seerr=page.side==='seerr',hidden=seerr&&m.serviceFor(page.doc,page.ref)?.enabled===false;
@@ -103,7 +103,7 @@ export function create({
             if(rest.length) {
                 const free=box('free',sub(page.ref==='*'?t.freeEveryone:fmt(page.ref[0]==='p'?t.freeGroup:t.freeFor,name(page.ref))),small(t.freeNote));
                 if(every)for(const [key,group] of m.groups(rest))free.append(el('h4',t.categories[key]??key),...group.map(setting));
-                else free.append(...[...m.featured(rest),...rest.filter(s=>!s.featured)].map(setting));
+                else free.append(...rest.map(setting));
                 rows.append(free);
             }
             if(!rows.children.length) {

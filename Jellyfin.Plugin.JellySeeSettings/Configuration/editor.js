@@ -1,13 +1,13 @@
 // One row that opens: its head, the rule and the value inside.
 export function create({
     m,t,page,render,
-    dom:{el,box,span,small,note,btn,go,input,select,radios,dropdown,picker,dialog},
+    dom:{el,box,span,small,note,btn,go,input,select,radios,dropdown,picker,dialog,deviceMark},
     words:{fmt,name,display,listNames,shortList,describe,widerName,same,theirs},
     save:{refreshBar},order:{orderList}
 }) {
-    function rowHead({id,label,value,state,different}) {
+    function rowHead({id,label,only,value,state,different}) {
         const head=btn('',b=>toggle(id,b),'open');
-        head.append(span('name',label),span('value',value),span('decision',state&&span('state',state),different&&span('different',different)));
+        head.append(span('name',label,deviceMark(only)),span('value',value),span('decision',state&&span('state',state),different&&span('different',different)));
         head.setAttribute('aria-expanded',page.opened===id);
         const result=box('setting',head);
         result.dataset.id=id;

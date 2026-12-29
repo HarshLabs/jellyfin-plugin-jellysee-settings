@@ -86,7 +86,7 @@ export function create(m,api,t,draw,client,parts) {
         try {
             const [cat,list,deviceList,knownList,saves]=await Promise.all([api.catalog(),api.users(),devices.readReports(),api.knownDevices().catch(()=>({})),api.history()]);
             if(id!==page.stamp)return;
-            page.items=cat.settings; page.templates=cat.templates??[];page.users=list;page.reports=deviceList;page.known=knownList.Items??[];page.history=saves.saves;
+            page.items=m.inAppOrder(cat.settings); page.templates=cat.templates??[];page.users=list;page.reports=deviceList;page.known=knownList.Items??[];page.history=saves.saves;
             page.previewUser??=page.users[0]?.Id;
             if(!dirty()) {
                 try {

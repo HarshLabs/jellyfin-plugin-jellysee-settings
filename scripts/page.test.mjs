@@ -160,16 +160,28 @@ test('catalogue values and menu labels use app units',()=>{
         if(s.unit==='bps')assert.ok(s.cases?.length);
     }
 });
+test('settings come in the order of the app, and a new one still has a place',()=>{
+    const listed=catalogue.filter(s=>s.class!=='notManageable'),ordered=m.inAppOrder(listed);
+    assert.deepEqual(listed.filter(s=>!m.placed(s.id)).map(s=>s.id),[],'Give a new setting its place in appOrder');
+    assert.equal(ordered.length,listed.length);
+    const headings=[...m.groups(ordered).keys()];
+    assert.deepEqual(headings.slice(0,5),['playback','audio','subtitles','quality','transcoding']);
+    assert.equal(new Set(headings).size,headings.length);
+    const extra={id:'home.new',category:'home',appliesOn:['tvos']};
+    const home=m.inAppOrder([...listed,extra]).filter(s=>s.category==='home');
+    assert.equal(home[0].id,'home.layout');
+    assert.equal(home.at(-1),extra);
+    assert.deepEqual([['tvos'],['ios','ipados'],['ios','ipados','tvos'],[],undefined].map(appliesOn=>m.onlyOn({appliesOn})),['tv','mobile','','','']);
+});
 test('common settings, search and sources distinguish inherited and personal settings',()=>{
     const doc=m.empty(),r='u:1';
     doc.everyone.settings['home.hideSpoilers']=rule;
-    const common=m.featured(catalogue);
-    assert.equal(common[0].id,'home.hideSpoilers');
-    assert.deepEqual([...m.groups(common).keys()].slice(0,2),['home','playback']);
+    const common=m.featured(m.inAppOrder(catalogue));
+    const spoilers=common.find(s=>s.id==='home.hideSpoilers');
     assert.deepEqual(m.freeChoices(catalogue,doc,r),['Auto-Play Next Episode','Streaming Limit','Show Subtitles']);
-    assert.equal(m.source(doc,r,common[0]),doc.everyone);
-    m.person(doc,'1').overrides.settings[common[0].id]={mode:'user'};
-    assert.equal(m.source(doc,r,common[0]),doc.people['1'].overrides);
+    assert.equal(m.source(doc,r,spoilers),doc.everyone);
+    m.person(doc,'1').overrides.settings[spoilers.id]={mode:'user'};
+    assert.equal(m.source(doc,r,spoilers),doc.people['1'].overrides);
     assert.ok(m.filtered(catalogue,'default speed').length);
     assert.ok(m.filtered(catalogue).every(s=>s.class!=='notManageable'));
 });
