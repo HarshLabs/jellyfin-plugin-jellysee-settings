@@ -12,6 +12,7 @@ browse.genreArtworkFromSeerr bool
 browse.genreArtworkRating enum
 browse.hideSyncPlayButton bool
 browse.scrollToTappedEpisode bool
+browse.taglineFallback bool
 downloads.cellular bool
 downloads.liveActivity bool
 downloads.musicQuality enum

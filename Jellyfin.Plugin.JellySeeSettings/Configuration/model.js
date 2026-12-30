@@ -267,7 +267,7 @@ const appOrder=Object.entries({
     books:['books.reader'],
     home:['home.layout','home.continueListening','home.discoveryFeed','home.heroCarousel','home.heroItemCount','home.heroTrailers','home.trailerSound','home.heroHidesDetails','home.heroDescriptions','home.themeMusic','home.hideSpoilers','home.mergedUpNext','home.recentlyAddedTVStyle'],
     discover:['seerr.discover.layout','seerr.discover.hero','seerr.discover.heroTrailers','seerr.discover.trailerSound','seerr.discover.heroRequiresTrailer','seerr.discover.heroDescriptions','seerr.catalog.hideIncompleteMetadata'],
-    browsing:['browse.genreArtworkRating','browse.genreArtworkFromSeerr','browse.episodeFocusPreview','browse.scrollToTappedEpisode','browse.hideSyncPlayButton'],
+    browsing:['browse.genreArtworkRating','browse.genreArtworkFromSeerr','browse.episodeFocusPreview','browse.scrollToTappedEpisode','browse.taglineFallback','browse.hideSyncPlayButton'],
     requests:['seerr.requests.layout','seerr.request.hideRootFolder','seerr.request.hideTags','seerr.detail.recommendedToRequest'],
     photos:['photos.slideshowTransition','photos.slideshowInterval','photos.slideshowShuffle','photos.autoplayVideos'],
     notifications:['notifications.libraryUpdates','notifications.sound','seerr.notifications.requests'],

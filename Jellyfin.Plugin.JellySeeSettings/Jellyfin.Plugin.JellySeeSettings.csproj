@@ -4,7 +4,7 @@
     <Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>Jellyfin.Plugin.JellySeeSettings</RootNamespace>
     <AssemblyName>Jellyfin.Plugin.JellySeeSettings</AssemblyName>
-    <ReleaseVersion>1.0.2.0</ReleaseVersion><Version>$(ReleaseVersion)</Version>
+    <ReleaseVersion>1.0.3.0</ReleaseVersion><Version>$(ReleaseVersion)</Version>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
     <Deterministic>true</Deterministic><DebugType>embedded</DebugType>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>

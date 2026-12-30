@@ -457,6 +457,29 @@
       }
     },
     {
+      "id": "browse.taglineFallback",
+      "category": "browsing",
+      "label": "Tagline Fallback",
+      "help": "Shows TMDB's tagline when Jellyfin has none. Off, only Jellyfin's own is shown.",
+      "type": "bool",
+      "class": "manageable",
+      "ceiling": false,
+      "deviceScoped": false,
+      "featured": false,
+      "appliesOn": [
+        "tvos"
+      ],
+      "appDefault": {
+        "tvos": true
+      },
+      "storage": {
+        "tvos": {
+          "key": "jellyfinTaglineFallback",
+          "store": "jellyfin"
+        }
+      }
+    },
+    {
       "id": "downloads.cellular",
       "category": "downloads",
       "label": "Download over Cellular",
