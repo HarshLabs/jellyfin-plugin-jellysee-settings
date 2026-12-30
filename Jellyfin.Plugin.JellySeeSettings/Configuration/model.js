@@ -344,6 +344,21 @@ export function options(s,t) {
     }
     return [];
 }
+// Continue Watching and Next Up are one Up Next row on iPhone and iPad, and on Apple TV once they are merged.
+// The policy keeps naming both, side by side, so every version of the app understands it.
+export const upNext=['continueWatching','nextUp'];
+export function mergesUpNext(doc,ref,items) {
+    const s=items.find(s=>s.id==='home.mergedUpNext');
+    const rule=s&&effective(doc,ref,s);
+    return !!rule&&rule.mode!=='user'&&rule.value===true;
+}
+// Apple TV shows it in the place of Continue Watching, iPhone and iPad in the place of the upper one.
+export function joinUpNext(rows,upper=false) {
+    const at=rows.find(v=>upper?upNext.includes(v):v===upNext[0])??upNext[1];
+    return rows.filter(v=>v===at||!upNext.includes(v)).map(v=>v===at?'upNext':v);
+}
+export const splitUpNext=rows=>rows.flatMap(v=>v==='upNext'?upNext:[v]);
+export const joinedCases=(cases,t)=>cases.filter(c=>c.value!==upNext[1]).map(c=>c.value===upNext[0]?{value:'upNext',label:t.upNext}:c);
 export function display(s,value,t) {
     if(value==null)return t.inferred;
     if(s.id==='playback.subtitleMode'&&value==='default')return t.followFile;
@@ -351,7 +366,7 @@ export function display(s,value,t) {
     if(label(value))return label(value);
     if(typeof value==='boolean')return value?t.on:t.off;
     if(typeof value==='object') {
-        if(Array.isArray(value.rows))return value.rows.map(v=>label(v)??t.unknown).join(', ')||t.noRows;
+        if(Array.isArray(value.rows))return value.rows.map(v=>label(v)??(v==='upNext'?t.upNext:t.unknown)).join(', ')||t.noRows;
         const fields=t.fields[s.id]??{};
         return Object.entries(value).map(([k,v])=>{
             const field=fields[k];

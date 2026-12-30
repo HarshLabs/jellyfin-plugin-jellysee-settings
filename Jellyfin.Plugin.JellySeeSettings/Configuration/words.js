@@ -6,16 +6,20 @@ export function create({m,t,page}) {
     const name=r=>r==='*'?t.everyone:r.startsWith('p:')?m.layer(page.doc,r)?.name:personName(r.slice(2));
     const val=v=>v==null?t.unknownValue:typeof v==='boolean'?(v?t.on:t.off):typeof v==='object'?t.custom:String(v);
     const display=(s,v)=>m.display(s,v,t);
+    // The rows of Home as this person, profile or everyone sees them on Apple TV.
+    const seen=(s,value,ref=page.ref)=>s.id==='home.layout'&&Array.isArray(value?.rows)&&m.mergesUpNext(page.doc,ref,page.items)?{...value,rows:m.joinUpNext(value.rows)}:value;
     const profileChoices=()=>[['',t.none],...page.doc.profiles.map(p=>[p.id,p.name])];
     const listNames=names=>new Intl.ListFormat('en').format(names);
     const shortList=names=>listNames(names.length>3?[...names.slice(0,2),fmt(t.morePeople,names.length-2)]:names);
     const count=(one,many,n)=>n?fmt(n===1?one:many,n):'';
     const hostOf=url=>{try {return new URL(url).host;} catch {return url??'';}};
-    function describe(x,id) {
+    const rowCount=value=>value.rows.length?fmt(value.rows.length===1?t.oneRow:t.rows,value.rows.length):t.noRows;
+    function describe(x,id,ref,short) {
         const item=page.items.find(i=>i.id===id);
         if(x?.mode&&item) {
             if(x.mode==='user'||x.value==null)return t[x.mode];
-            const text=fmt(x.mode==='enforced'?t.lockedValue:t.defaultValue,display(item,x.value));
+            const own=ref?seen(item,x.value,ref):x.value,value=short&&Array.isArray(own.rows)?rowCount(own):display(item,own);
+            const text=fmt(x.mode==='enforced'?t.lockedValue:t.defaultValue,value);
             return x.reapply?text+'. '+t.marked:text;
         }
         if(x?.seerr)return describe(x.seerr,'seerr');
@@ -34,9 +38,9 @@ export function create({m,t,page}) {
     const widerName=(r,data=page.doc)=>(r.startsWith('u:')&&data.profiles.find(p=>p.id===m.profile(data,r.slice(2))))?.name??t.everyone;
     const same=r=>fmt(t.same,widerName(r));
     const access=x=>!x?t.notSetUp:x.enabled?t.provided:t.hidden;
-    const theirs=(id,u)=>id==='seerr'?access(m.serviceFor(page.doc,'u:'+u.Id)):describe(m.effective(page.doc,'u:'+u.Id,page.items.find(x=>x.id===id)),id);
-    // One change in words: what, its new value, for whom, and what it was.
-    function changeText(c) {
+    const theirs=(id,u,short)=>id==='seerr'?access(m.serviceFor(page.doc,'u:'+u.Id)):describe(m.effective(page.doc,'u:'+u.Id,page.items.find(x=>x.id===id)),id,'u:'+u.Id,short);
+    // One change in words: what, its new value, for whom, and what it was. Short: a list of rows is only counted.
+    function changeText(c,short) {
         const [kind,id]=c.path,last=c.path.at(-1);
         const r=kind==='people'?'u:'+id:kind==='profile'?'p:'+id:'*';
         if(kind==='profile'&&c.path.length===2)return {label:fmt(t.profileNamed,(c.after??c.before).name),value:c.after?t.created:t.deleted};
@@ -44,7 +48,7 @@ export function create({m,t,page}) {
         const rule=last==='seerr'||last==='unlisted'||c.path.at(-2)==='settings';
         const say=(data,x)=>{
             if(last==='managed')return x===false?t.unmanaged:t.managed;
-            if(!rule||x!==undefined)return last==='unlisted'?x==='locked'?t.enforced:t.user:describe(x,last);
+            if(!rule||x!==undefined)return last==='unlisted'?x==='locked'?t.enforced:t.user:describe(x,last,r,short);
             return r==='*'?last==='seerr'?t.notSetUp:t.user:fmt(t.same,widerName(r,data));
         };
         // The address says enough, unless only the rest changed.
@@ -55,8 +59,8 @@ export function create({m,t,page}) {
         if(last==='managed')return {label:name(r),value:brief(page.doc,c.after),was:brief(page.base,c.before),who:''};
         return {label:last==='seerr'?t.seerr:labels().get(last)??t[last]??last,value:brief(page.doc,c.after),was:brief(page.base,c.before),
             everyone:r==='*'&&!own.length,
-            who:who&&(own.length===1?fmt(t.exceptOne,who,own[0].Name,theirs(last,own[0])):own.length?fmt(t.exceptMany,who,shortList(own.map(u=>u.Name))):fmt(r[0]==='u'?t.onlyWho:t.forWho,who))};
+            who:who&&(own.length===1?fmt(t.exceptOne,who,own[0].Name,theirs(last,own[0],short)):own.length?fmt(t.exceptMany,who,shortList(own.map(u=>u.Name))):fmt(r[0]==='u'?t.onlyWho:t.forWho,who))};
     }
-    return {fmt,labels,personName,name,display,profileChoices,listNames,shortList,count,hostOf,describe,
+    return {fmt,labels,personName,name,display,seen,rowCount,profileChoices,listNames,shortList,count,hostOf,describe,
         widerName,same,access,theirs,changeText};
 }

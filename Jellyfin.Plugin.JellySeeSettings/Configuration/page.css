@@ -7,6 +7,7 @@
     --secondary:var(--jf-palette-text-secondary,#bcbcbc);
     --line:var(--jf-palette-divider,#383838);
     --hover:var(--jf-palette-action-hover,#282828);
+    --float:var(--hover);
     --edge:#868686;
     --accent:#46bfe9;
     --selected:#113749;
@@ -38,6 +39,7 @@ html:is([data-theme="light"],[data-theme="appletv"]) .jsset {
     --secondary:var(--jf-palette-text-secondary,#505050);
     --line:var(--jf-palette-divider,#d0d0d0);
     --hover:var(--jf-palette-action-hover,#dedede);
+    --float:var(--paper);
     --edge:#707070;
     --accent:#005f82;
     --selected:#d5ebf4;
@@ -154,6 +156,21 @@ html:is([data-theme="light"],[data-theme="appletv"]) .jsset {
 .jsset .bar strong { overflow-wrap:anywhere }
 .jsset .detail { display:flex; flex-wrap:wrap; align-items:center; gap:0 12px }
 .jsset .detail .link { min-height:var(--target); padding:0 4px; font-size:calc(var(--base)*.875); text-decoration:underline }
+/* Saved: a small message that floats above the page and leaves by itself. */
+.jsset .bar[data-saved] {
+    bottom:calc(16px + env(safe-area-inset-bottom)); flex-wrap:nowrap; justify-content:flex-start; gap:12px;
+    width:min(24rem,100%); margin:24px auto 0; padding:10px 8px 10px 16px;
+    border:1px solid var(--line); border-radius:14px; background:var(--float); box-shadow:0 8px 24px #0006;
+}
+.jsset .bar[data-saved=new] { animation:arrive .2s ease-out }
+.jsset .bar[data-saved]:focus { outline:0 }
+.jsset .bar[data-saved] .icon { color:var(--accent) }
+.jsset .bar[data-saved] .grow { flex:1 1 auto; padding-inline-end:8px }
+.jsset .bar[data-saved] small { overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2 }
+.jsset .bar[data-saved] small:empty { display:none }
+.jsset .bar[data-saved] .link { flex:none; min-height:var(--target); padding:0 12px; font-weight:600; border-inline-start:1px solid var(--line); border-radius:0 }
+@keyframes arrive { from { opacity:0; transform:translateY(8px) } }
+@media (prefers-reduced-motion:reduce) { .jsset .bar[data-saved=new] { animation:none } }
 .jsset .bar[data-stuck] { border-color:var(--danger) }
 .jsset .bar[data-stuck] strong { color:var(--danger) }
 .jsset .bar .changes { flex:1 0 100%; max-height:40dvh; overflow:auto; border-bottom:var(--divider); margin-bottom:4px }
@@ -433,15 +450,15 @@ html:is([data-theme="light"],[data-theme="appletv"]) .jsset {
     .jsset .tabs { justify-content:space-between; gap:4px; margin-bottom:16px }
     .jsset .tabs button { padding-inline:4px }
     .jsset .tabs button:first-child { margin-inline-start:-4px }
-    .jsset .bar { padding:12px 0 calc(12px + env(safe-area-inset-bottom)) }
+    .jsset .bar:not([data-saved]) { padding:12px 0 calc(12px + env(safe-area-inset-bottom)) }
     .jsset .bar:not([data-saved]) .grow { flex:1 0 100% }
-    .jsset .bar .change .grow,.jsset .bar[data-saved] .grow { flex:1 1 0 }
+    .jsset .bar .change .grow { flex:1 1 0 }
     .jsset .bar:not([data-saved]) > button { flex:1 1 0 }
 }
 @media (max-width:899px) {
     /* Match the content gutter without changing the sticky bar's flow height. */
     #jellySeePage .content-primary { padding-inline:16px }
-    .jsset .bar { margin-inline:-16px; padding-inline:16px }
+    .jsset .bar:not([data-saved]) { margin-inline:-16px; padding-inline:16px }
 }
 @container settings (max-width:18rem) {
     .jsset .device-row { display:block }
@@ -479,7 +496,7 @@ html:is([data-theme="light"],[data-theme="appletv"]) .jsset {
     .jsset .open::after { grid-area:1/2 }
 }
 @media (max-height:480px) {
-    .jsset .bar { padding-top:4px; padding-bottom:calc(4px + env(safe-area-inset-bottom)) }
+    .jsset .bar:not([data-saved]) { padding-top:4px; padding-bottom:calc(4px + env(safe-area-inset-bottom)) }
 }
 @media (forced-colors:active) {
     .jsset { --accent:Highlight; --line:CanvasText; --edge:ButtonText }

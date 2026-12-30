@@ -86,6 +86,7 @@ async function seerrSide(root){
 const bar=root=>root.querySelector('.bar')?.text;
 const settingRow=(root,label)=>root.querySelectorAll('.setting').find(n=>n.querySelector('.name').firstChild===label);
 // Open a row the way a person does, then return its current node (a redraw replaces it).
+const openRow=open;
 async function open(root,label){
     const row=settingRow(root,label);
     assert.ok(row,label);
@@ -198,16 +199,16 @@ test('the saved bar follows the device and Undo puts the settings back',async()=
     await pick(root,'Theme Music','enforced');
     now=[{...report,upToDate:false}];
     await root.button(t.save).click();
-    assert.equal(bar(root),'Saved. Waiting for Mia’s Apple TV to confirm. Undo');
+    assert.equal(bar(root),'Saved Sending to Apple TV Undo');
     assert.deepEqual(asked,['1']);
     now=[{...report,time:'2026-01-01T00:01:00Z'}];version=2;
     answer();
     await new Promise(r=>setTimeout(r));
-    assert.equal(bar(root),'Saved. Now on Mia’s Apple TV. Theme Music: On, locked. Only for Mia. Undo');
+    assert.equal(bar(root),'Saved Now on Apple TV Undo');
     assert.deepEqual(asked,['1','2']);
     await root.button(t.undo).click();
     assert.equal(root.saved.people['1']?.overrides?.settings['home.themeMusic'],undefined);
-    assert.match(bar(root),/^Undone\. Now on Mia’s Apple TV\./);
+    assert.equal(bar(root),'Undone Now on Apple TV');
 });
 test('a dialog button does what it says and saves once',async()=>{
     const root=await mount(true,d=>{d.profiles[0].settings['home.themeMusic']={mode:'enforced',value:false};});
@@ -781,7 +782,7 @@ test('loading keeps the page layout, and saving keeps the page in place',async()
     assert.equal(bar(root),t.saving+' '+t.save);
     assert.ok(root.children.filter(n=>n.className!=='bar').every(n=>n.inert));
     finish();await saving;
-    assert.match(bar(root),/^Saved\./);
+    assert.match(bar(root),/^Saved /);
     assert.ok(root.children.every(n=>!n.inert));
     const page=readFileSync(new URL('../Jellyfin.Plugin.JellySeeSettings/Configuration/page.html',import.meta.url),'utf8');
     for(const word of [t.title,t.loading,t.people,t.devices,t.plugin,t.fallback])assert.ok(page.includes(word),word);
@@ -860,7 +861,7 @@ test('a save that lands after leaving the page is a save, not an unsaved change'
     land();
     await saving;
     assert.doesNotMatch(root.text,new RegExp(t.earlier));
-    assert.match(bar(root),/^Saved\./);
+    assert.match(bar(root),/^Saved /);
     assert.ok(root.querySelector('.tabs').children.every(n=>!n.inert));
 });
 test('leaving and coming back never leaves a second question open, and a lost session is said',async()=>{
@@ -899,14 +900,55 @@ test('hidden Seerr settings show only when asked for, and Show all does not coun
     await root.button(t.showAnyway).click();
     assert.equal(root.querySelectorAll('button').find(b=>b.text===t.showAnyway),undefined);
 });
+test('the Saved message leaves by itself, but not from under a pointer, and says when it is on the device',async ctx=>{
+    ctx.mock.timers.enable({apis:['setTimeout','Date']});
+    const root=await mount();
+    await person(root,'Mia');
+    await pick(root,'Theme Music','enforced');
+    await root.button(t.save).click();
+    assert.match(bar(root),/^Saved .* Undo$/);
+    assert.equal(root.querySelector('.bar').querySelectorAll('button').length,1);
+    ctx.mock.timers.tick(5000);
+    root.querySelector('.bar').onpointerenter();
+    ctx.mock.timers.tick(60000);
+    assert.match(bar(root),/^Saved/);
+    root.querySelector('.bar').onpointerleave();
+    ctx.mock.timers.tick(3000);
+    assert.equal(bar(root),undefined);
+});
+test('Up Next is one row once it is merged on Apple TV, and named beside the row that places it otherwise',async()=>{
+    const rows=['upcoming','nextUp','myMedia','continueWatching'];
+    const open=async merged=>{
+        leave?.();
+        const root=await mount(true,d=>{
+            d.everyone.settings['home.layout']={mode:'enforced',value:{v:1,rows}};
+            if(merged)d.everyone.settings['home.mergedUpNext']={mode:'default',value:true};
+        });
+        await openRow(root,'Home Layout');
+        await root.querySelectorAll('button').find(b=>b.attrs['aria-label']===fmtRows('Home Layout')).click();
+        const d=root.querySelector('dialog'),nameOf=n=>n.querySelector('label').querySelector('span').nodes[0],items=()=>d.querySelectorAll('li').map(n=>[nameOf(n),n.querySelector('small').textContent]);
+        return {root,d,items,tick:(name,on)=>{const box=d.querySelectorAll('li').find(n=>nameOf(n)===name).querySelector('input');box.checked=on;box.onchange();}};
+    };
+    const saved=async({root,d})=>{await d.button(t.done).click();await root.button(t.save).click();return root.saved.everyone.settings['home.layout'].value.rows;};
+    const one=await open(true);
+    assert.deepEqual(one.items().slice(0,3).map(i=>i[0]),['Upcoming','My Media',t.upNext]);
+    assert.ok(!one.items().some(([name])=>['Continue Watching','Next Up'].includes(name)));
+    one.tick('Upcoming',false);
+    assert.deepEqual(await saved(one),['myMedia','continueWatching','nextUp']);
+    const two=await open(false),notes=()=>Object.fromEntries(two.items().filter(i=>i[1]));
+    assert.deepEqual(notes(),{'Next Up':t.upNextMobile,'Continue Watching':t.upNextTV});
+    two.tick('Next Up',false);
+    assert.deepEqual(notes(),{'Next Up':t.upNextTV,'Continue Watching':t.upNextMobile});
+    assert.deepEqual(await saved(two),['upcoming','myMedia','continueWatching']);
+});
 test('rows are put in order and hidden in place, and only the shown ones are kept',async()=>{
     const root=await mount();
     await person(root,'Mia');
     await pick(root,'Home Layout','enforced');
     const edit=async()=>{await root.querySelectorAll('button').find(b=>b.attrs['aria-label']===fmtRows('Home Layout')).click();return root.querySelector('dialog');};
-    const names=d=>d.querySelectorAll('li').map(n=>n.querySelector('label').textContent.trim());
+    const nameOf=n=>n.querySelector('label').querySelector('span').nodes[0],names=d=>d.querySelectorAll('li').map(nameOf);
     let d=await edit();
-    const before=names(d),row=name=>d.querySelectorAll('li').find(n=>n.querySelector('label').textContent.trim()===name);
+    const before=names(d),row=name=>d.querySelectorAll('li').find(n=>nameOf(n)===name);
     const grip=name=>row(name).querySelector('.grip'),key=(name,k)=>grip(name).onkeydown({key:k,preventDefault(){}});
     // The arrows belong to one row at a time.
     assert.equal(d.querySelectorAll('.steps').filter(n=>!n.hidden).length,0);

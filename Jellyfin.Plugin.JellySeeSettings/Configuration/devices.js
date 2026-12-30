@@ -36,21 +36,21 @@ export function create({
         const count=Object.values(page.reports).flat().filter(d=>d.hash).length;
         return el('p',fmt(count===0?words.zero:count===1?words.one:words.many,count));
     }
-    // Where the settings of these people have arrived. A device that was reset leaves an old report
+    // Where the settings of these people have arrived, in one short line. A device that was reset leaves an old report
     // under the same name, so one that is up to date speaks for both.
-    function delivery(ids,named=true) {
-        if(!page.reports)return {};
+    function delivery(ids) {
+        if(!page.reports)return '';
         const done=new Set(),sending=new Set(),later=new Set();
         for(const id of ids)for(const d of page.reports[id]??[]) {
             if(!d.hash&&!d.online)continue;
-            const label=named?fmt(t.owned,personName(id),deviceName(d)):deviceName(d);
+            const label=ids.length>1?fmt(t.owned,personName(id),deviceName(d)):deviceName(d);
             (d.upToDate?done:d.online?sending:later).add(label);
         }
         for(const x of [...done,...sending])later.delete(x);
         for(const x of sending)done.delete(x);
-        const places=x=>x.size>3?fmt(t.devicesCount,x.size):listNames([...x]);
-        return {done:done.size?fmt(t.nowOn,places(done)):'',rest:[sending.size?fmt(t.sendingTo,places(sending)):'',later.size?fmt(t.laterOn,places(later)):'',
-            !done.size&&!sending.size&&!later.size&&ids.length?ids.length===1?fmt(t.noDeviceFor,personName(ids[0])):t.noDevice:''].filter(Boolean).join(' ')};
+        // What is still on its way comes first.
+        const places=x=>x.size>2?fmt(t.devicesCount,x.size):listNames([...x]);
+        return sending.size?fmt(t.sendingNow,places(sending)):done.size?fmt(t.nowOn,places(done)):later.size?t.later:ids.length?t.noDevice:'';
     }
     const deviceName=d=>d.deviceName||t[d.platform]||d.platform;
     const serviceText=d=>t.resultsText[d.seerr]??t.resultsText.other;

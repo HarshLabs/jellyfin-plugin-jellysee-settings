@@ -39,7 +39,10 @@ export function create({
                 const by=source===page.previewUser?personName(source):page.base.profiles.find(p=>p.id===source)?.name??t.everyoneInText;
                 const mode=modeFor(s);
                 const app=s.appDefault?.[platform==='ipados'?'ios':platform];
-                const value=display(s,mode==='user'||unusable(s)?app:entry?.value);
+                let shown=mode==='user'||unusable(s)?app:entry?.value;
+                if(s.id==='home.layout'&&Array.isArray(shown?.rows)&&(platform!=='tvos'||body.settings['home.mergedUpNext']?.value===true))
+                    shown={...shown,rows:m.joinUpNext(shown.rows,platform!=='tvos')};
+                const value=display(s,shown);
                 const rule=entry&&mode!=='user'&&source!==page.previewUser?fmt(mode==='default'?t.defaultFor:t.lockedFor,by):t[mode];
                 const result=box('setting',span('name',s.label),span('value',value),span('decision',span('state',rule)));
                 result.dataset.mode=mode;

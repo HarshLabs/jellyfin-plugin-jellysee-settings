@@ -2,7 +2,7 @@
 export function create({
     m,t,page,render,
     dom:{el,box,line,sub,small,note,btn,radios,picker,finder},
-    words:{fmt,name,display,profileChoices},
+    words:{fmt,name,display,seen,rowCount,profileChoices},
     editor:{rowHead,settingEditor},
     seerr:{seerrRow}
 }) {
@@ -18,8 +18,9 @@ export function create({
     function brief(s,value) {
         if(value==null)return t.app;
         if(typeof value!=='object')return display(s,value);
+        value=seen(s,value);
         if(!Array.isArray(value.rows))return Object.keys(value).length?t.customised:t.app;
-        return value.rows.length?fmt(value.rows.length===1?t.oneRow:t.rows,value.rows.length):t.noRows;
+        return rowCount(value);
     }
     function setting(s) {
         const current=m.layer(page.doc,page.ref)?.settings[s.id];

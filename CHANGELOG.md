@@ -3,6 +3,8 @@
 ## 1.0.3
 
 - New for Apple TV: Tagline Fallback. Off, a title shows a tagline only when Jellyfin has one. Needs JellySee 4.4.0 (5) or later.
+- Home Layout shows Up Next: as one row when Continue Watching and Next Up are merged on Apple TV. Apart, the row that is Up Next on iPhone and iPad says so.
+- The Saved message goes away by itself, and counts the rows of a layout instead of listing them.
 - "Profile for new people" now says that it also reaches anyone you have not set up yet.
 
 ## 1.0.2

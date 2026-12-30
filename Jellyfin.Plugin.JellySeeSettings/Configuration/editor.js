@@ -2,7 +2,7 @@
 export function create({
     m,t,page,render,
     dom:{el,box,span,small,note,btn,go,input,select,radios,dropdown,picker,dialog,deviceMark},
-    words:{fmt,name,display,listNames,shortList,describe,widerName,same,theirs},
+    words:{fmt,name,display,seen,listNames,shortList,describe,widerName,same,theirs},
     save:{refreshBar},order:{orderList}
 }) {
     function rowHead({id,label,only,value,state,different}) {
@@ -56,7 +56,7 @@ export function create({
             {mode:key,value:s.class==='offOnly'?false:structuredClone(effective.value??m.defaults(s))})));
         if(['default','enforced'].includes(mode)&&s.class!=='offOnly') {
             const entry=current??{mode,value:structuredClone(effective.value??m.defaults(s))};
-            if(s.cases&&s.type==='object')body.append(el('p',display(s,entry.value)));
+            if(s.cases&&s.type==='object')body.append(el('p',display(s,seen(s,entry.value))));
             const field=valueField(s,entry,set);
             const labelled=['fields','number'].includes(field.className)||s.type==='object';
             body.append(box('set-value',!labelled&&el('span',t.setTo),field));
@@ -80,6 +80,12 @@ export function create({
         return body;
     }
     const defaults=s=>Object.keys(s.appDefault??{}).length>0;
+    // Apart on Apple TV, the upper one that shows still decides where Up Next is on iPhone and iPad.
+    function upNextNote(key,keys,on) {
+        if(!m.upNext.includes(key))return '';
+        const pair=keys.filter(k=>m.upNext.includes(k));
+        return key===(pair.find(k=>on.has(k))??pair[0])?t.upNextMobile:t.upNextTV;
+    }
     function valueField(s,entry,set) {
         const change=value=>set({...entry,value});
         // Typing must not redraw the field. A lock-all value becomes this layer's own entry here.
@@ -87,8 +93,10 @@ export function create({
         if(s.type==='bool')return radios('switcher',s.label,[['true',t.on],['false',t.off]],String(entry.value),v=>change(v==='true'));
         if(s.type==='object'&&s.cases?.length) {
             const button=btn(t.order,()=>{
-                const {list,value}=orderList(s.label,s.cases,entry.value?.rows??[]);
-                const d=dialog(s.label,el('p',t.orderHelp),list,go(t.done,()=>{d.close();change({v:1,rows:value()});}));
+                const home=s.id==='home.layout',joined=home&&m.mergesUpNext(page.doc,page.ref,page.items),rows=entry.value?.rows??[];
+                const {list,value}=joined?orderList(s.label,m.joinedCases(s.cases,t),m.joinUpNext(rows)):
+                    orderList(s.label,s.cases,rows,home?upNextNote:undefined);
+                const d=dialog(s.label,el('p',t.orderHelp),list,go(t.done,()=>{d.close();change({v:1,rows:joined?m.splitUpNext(value()):value()});}));
             },'link');
             button.setAttribute('aria-label',fmt(t.editRowsFor,s.label));
             return button;

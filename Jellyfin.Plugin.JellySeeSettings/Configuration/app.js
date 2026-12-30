@@ -168,6 +168,7 @@ export function create(m,api,t,draw,client,parts) {
         if(!page.root||page.root!==node)return;
         page.root.removeEventListener('focusin',save.keepVisible);
         page.closeMenu?.();
+        save.keepOpen();
         page.stamp++;
         page.root=null;
     }

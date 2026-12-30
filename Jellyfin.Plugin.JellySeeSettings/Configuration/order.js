@@ -2,7 +2,8 @@
 export function create({t,dom:{el,box,btn,check,icon},words:{fmt}}) {
     // How far a pointer travels before a press becomes a drag, and how near an edge scrolls the list.
     const slack=4,edge=64;
-    function orderList(label,options,shown) {
+    // `note` gives a row a second line. It follows the order and what is shown.
+    function orderList(label,options,shown,note=()=>'') {
         const names=new Map(options.map(o=>[o.value,o.label])),on=new Set(shown);
         const keys=[...on,...options.map(o=>o.value).filter(v=>!on.has(v))];
         const list=Object.assign(el('ul'),{className:'order'}),status=Object.assign(el('p'),{className:'unseen'});
@@ -10,7 +11,9 @@ export function create({t,dom:{el,box,btn,check,icon},words:{fmt}}) {
         status.setAttribute('role','status');
         const rows=new Map(keys.map(key=>[key,row(key)]));
         list.append(...rows.values());
+        annotate();
 
+        function annotate() {for(const [key,item] of rows)item.note(note(key,keys,on));}
         function row(key) {
             const name=names.get(key)??key;
             const item=el('li');
@@ -38,7 +41,10 @@ export function create({t,dom:{el,box,btn,check,icon},words:{fmt}}) {
             item.opened=open=>{steps.hidden=!open;grip.setAttribute('aria-expanded',open);};
             item.edges=()=>{up.disabled=keys[0]===key;down.disabled=keys.at(-1)===key;};
             item.opened(false);item.edges();mark();
-            item.append(check(name,on.has(key),b=>{if(b)on.add(key);else on.delete(key);mark();}),steps,grip);
+            const tick=check(name,on.has(key),b=>{if(b)on.add(key);else on.delete(key);mark();annotate();}),line=el('small');
+            item.note=text=>{line.textContent=text;line.hidden=!text;};
+            tick.querySelector('span').append(line);
+            item.append(tick,steps,grip);
             return item;
         }
         function move(key,to) {
@@ -54,6 +60,7 @@ export function create({t,dom:{el,box,btn,check,icon},words:{fmt}}) {
             // Taking the rows out for a moment takes the focus away.
             if(list.contains(focused))focused.focus({preventScroll:true});
             for(const item of rows.values())item.edges();
+            annotate();
         }
         // Change the list, then let every row glide from where it was seen to where it belongs.
         function settle(change) {

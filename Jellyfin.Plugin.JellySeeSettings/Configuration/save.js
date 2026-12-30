@@ -52,7 +52,7 @@ export function create({
             // What was sent is saved even when the admin has gone to another page meanwhile.
             const data=await (released===undefined?api.save(page.doc,page.tag,page.importing?'import':'put'):api.release(released,page.tag));
             const all=pending(),before=page.base,first=!page.saved||page.broken;
-            const x=all.length===1?changeText(all[0]):null,text=x?[x.label+': '+x.value+'.',x.who].filter(Boolean).join(' '):'';
+            const x=all.length===1?changeText(all[0],true):null,text=x?[x.label+': '+x.value+'.',x.who].filter(Boolean).join(' '):'';
             reset(data);
             page.outcome=page.wizard?null:{released,text,before:first||released!==undefined?null:before,people:m.reached(before,page.base,page.users,page.items).map(u=>u.Id)};
             if(page.tab==='backup')page.tab='people';
@@ -122,6 +122,27 @@ export function create({
         }
         return list;
     }
+    // Said once, it goes away by itself. It stays while a pointer or the keyboard is on its buttons.
+    let closing;
+    const keepOpen=()=>clearTimeout(closing);
+    function closeLater(bar) {
+        const outcome=page.outcome;
+        const wait=ms=>{keepOpen();closing=setTimeout(close,ms);};
+        function close() {
+            // A save on its way, or a newer message, brings its own bar.
+            if(page.outcome!==outcome||page.busy||!page.root)return;
+            const focused=document.activeElement===bar;
+            page.outcome=null;
+            refreshBar();
+            const place=focused&&page.root.querySelector('h2');
+            if(place){place.tabIndex=-1;place.focus({preventScroll:true});}
+        }
+        bar.onpointerenter=keepOpen;
+        bar.onpointerleave=()=>wait(3000);
+        bar.addEventListener('focusin',e=>{if(e.target!==bar)keepOpen();});
+        bar.addEventListener('focusout',e=>{if(e.target!==bar)wait(3000);});
+        wait(Math.max(0,outcome.until-Date.now()));
+    }
     // The bar says what will be saved, and afterwards where it has arrived.
     function refreshBar() {
         watch();
@@ -135,7 +156,7 @@ export function create({
         const stuck=editing&&page.trouble?.at===JSON.stringify(page.doc)&&page.trouble;
         const all=editing?pending():[];
         if(editing) {
-            const one=all.length===1&&!page.importing&&!page.wizard&&changeText(all[0]);
+            const one=all.length===1&&!page.importing&&!page.wizard&&changeText(all[0],true);
             const list=(all.length>1||page.importing||page.wizard)&&btn(page.listed?t.hideChanges:t.seeChanges,()=>{page.listed=!page.listed;refreshBar();page.root.querySelector('.bar').querySelector('.link')?.focus();},'link');
             if(list)list.setAttribute('aria-expanded',page.listed);
             const mine=all.some(c=>['everyone','profile'].includes(c.path[0]))&&m.reached(page.base,page.doc,page.users,page.items).some(u=>u.Id===uid);
@@ -146,20 +167,22 @@ export function create({
             if(stuck)bar.dataset.stuck='true';
             bar.append(btn(all.length>1?t.discardAll:t.discard,discard),go(stuck&&!stuck.fix?t.tryAgain:t.save,trySave));
         } else {
-            const {done,rest}=page.outcome.released===undefined?delivery(page.outcome.people):{};
+            // A short message above the page: that it is saved, and where it has arrived.
+            const outcome=page.outcome;
+            const line=outcome.released===undefined?delivery(outcome.people)||outcome.text:releaseCount().textContent;
+            if(outcome.line!==line){outcome.line=line;outcome.until=Math.max(outcome.until??0,Date.now()+(outcome.until?3000:6000));}
             bar.setAttribute('role','status');
-            bar.dataset.saved='true';
-            text.append(el('p',icon('tick'),el('strong',page.outcome.released===undefined?[page.outcome.undone?t.undone:t.saved,done].filter(Boolean).join(' '):page.outcome.released?t.stopped:t.resumed)),
-                page.outcome.released===undefined?box('detail',small(rest||page.outcome.text),page.outcome.people.length>1&&page.reports&&page.tab!=='devices'&&btn(t.seeDevices,()=>navigate('devices'),'link')):releaseCount());
-            if(page.outcome.before)bar.append(btn(t.undo,undo));
-            const shut=btn(icon('close'),()=>{page.outcome=null;refreshBar();},'clear');
-            shut.setAttribute('aria-label',t.close);
-            bar.append(shut);
+            bar.dataset.saved=outcome.shown?'still':'new';
+            outcome.shown=true;
+            bar.prepend(icon('tick'));
+            text.append(el('strong',outcome.released===undefined?outcome.undone?t.undone:t.saved:outcome.released?t.stopped:t.resumed),small(line));
+            if(outcome.before)bar.append(btn(t.undo,undo,'link'));
+            closeLater(bar);
         }
         page.root.append(bar);
         if(whole){bar.tabIndex=-1;bar.focus({preventScroll:true});}
         else if(held)[...bar.querySelectorAll('button')].find(b=>b.textContent===held)?.focus({preventScroll:true});
         if(editing&&!old)keepVisible();
     }
-    return {settle,alsoSaves,ask,trySave,release,showSaving,keepVisible,refreshBar};
+    return {keepOpen,settle,alsoSaves,ask,trySave,release,showSaving,keepVisible,refreshBar};
 }
