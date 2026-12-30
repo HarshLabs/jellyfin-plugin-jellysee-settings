@@ -10,6 +10,14 @@ import {parts} from '../Jellyfin.Plugin.JellySeeSettings/Configuration/entry.js'
 const path='Jellyfin.Plugin.JellySeeSettings/Configuration/';
 const s={id:'a.b',type:'bool',class:'manageable',appDefault:{ios:false}};
 const rule={mode:'enforced',value:true};
+test('what floats over the page has the paper color under its tint, which is see-through on Jellyfin 12',()=>{
+    const css=readFileSync(path+'page.css','utf8');
+    for(const name of ['.jsset .bar[data-saved] {','.jsset .order [data-held] {']){
+        const from=css.indexOf(name);
+        assert.ok(from>=0,name);
+        assert.match(css.slice(from,css.indexOf('}',from)),/background:linear-gradient\(var\(--(float|hover)\),var\(--\1\)\),var\(--paper\)/,name);
+    }
+});
 test('narrowest wins, explicit user frees, no-record inherits, removal detaches',()=>{
     const doc=m.empty();
     doc.everyone.settings[s.id]=rule;

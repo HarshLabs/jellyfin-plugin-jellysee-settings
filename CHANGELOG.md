@@ -1,5 +1,9 @@
 # Changes
 
+## 1.0.4
+
+- Fixed on Jellyfin 12: the Saved message, and a row while you drag it, no longer let the page show through.
+
 ## 1.0.3
 
 - New for Apple TV: Tagline Fallback. Off, a title shows a tagline only when Jellyfin has one. Needs JellySee 4.4.0 (5) or later.

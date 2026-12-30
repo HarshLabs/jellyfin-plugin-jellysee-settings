@@ -156,11 +156,12 @@ html:is([data-theme="light"],[data-theme="appletv"]) .jsset {
 .jsset .bar strong { overflow-wrap:anywhere }
 .jsset .detail { display:flex; flex-wrap:wrap; align-items:center; gap:0 12px }
 .jsset .detail .link { min-height:var(--target); padding:0 4px; font-size:calc(var(--base)*.875); text-decoration:underline }
-/* Saved: a small message that floats above the page and leaves by itself. */
+/* Saved: a small message that floats above the page and leaves by itself. The tint is see-through on
+   Jellyfin 12, so it lies on the paper color. */
 .jsset .bar[data-saved] {
     bottom:calc(16px + env(safe-area-inset-bottom)); flex-wrap:nowrap; justify-content:flex-start; gap:12px;
     width:min(24rem,100%); margin:24px auto 0; padding:10px 8px 10px 16px;
-    border:1px solid var(--line); border-radius:14px; background:var(--float); box-shadow:0 8px 24px #0006;
+    border:1px solid var(--line); border-radius:14px; background:linear-gradient(var(--float),var(--float)),var(--paper); box-shadow:0 8px 24px #0006;
 }
 .jsset .bar[data-saved=new] { animation:arrive .2s ease-out }
 .jsset .bar[data-saved]:focus { outline:0 }
@@ -407,7 +408,7 @@ html:is([data-theme="light"],[data-theme="appletv"]) .jsset {
 .jsset .order button.grip { cursor:grab; touch-action:none }
 .jsset .order[data-dragging],.jsset .order[data-dragging] * { cursor:grabbing }
 .jsset .order[data-dragging] li:not([data-held]) { transition:transform .18s ease }
-.jsset .order [data-held] { z-index:1; background:var(--hover); box-shadow:0 0 0 1px var(--edge),0 8px 24px #0008 }
+.jsset .order [data-held] { z-index:1; background:linear-gradient(var(--hover),var(--hover)),var(--paper); box-shadow:0 0 0 1px var(--edge),0 8px 24px #0008 }
 .jsset .order [data-held]::before,.jsset .order [data-held] + li::before { opacity:0 }
 @media (hover:hover) { .jsset .order:not([data-dragging]) li:hover { background:var(--hover) } }
 @media (prefers-reduced-motion:reduce) { .jsset .order[data-dragging] li:not([data-held]) { transition:none } }
