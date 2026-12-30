@@ -3,6 +3,7 @@
 ## 1.0.3
 
 - New for Apple TV: Tagline Fallback. Off, a title shows a tagline only when Jellyfin has one. Needs JellySee 4.4.0 (5) or later.
+- "Profile for new people" now says that it also reaches anyone you have not set up yet.
 
 ## 1.0.2
 

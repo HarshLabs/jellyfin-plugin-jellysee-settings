@@ -123,7 +123,7 @@ export function create({
                 picker(t.newUsers,profileChoices(),page.doc.newUserProfileId??'',id=>{
                     if(id)page.doc.newUserProfileId=id;else delete page.doc.newUserProfileId;
                     render();
-                }))));
+                })),small(t.newUsersHelp)));
         }
         page.drawRows=filterRows;
         edit.append(search,sides,rows);
